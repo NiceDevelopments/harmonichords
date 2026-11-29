@@ -2,3 +2,4 @@ _check/
 tools/__pycache__/
 tools/guides/__pycache__/
 _proto/
+_audio_src/

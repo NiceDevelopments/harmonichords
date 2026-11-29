@@ -23,21 +23,28 @@ code = "en"
 U = B.C[code]["ui"]
 href = B.href
 
-SONG = ["G", "C", "G", "G", "C", "C", "G", "G", "D", "C", "G", "D"]
-HOLES = {"G": (1, 2, 3, 4), "C": (4, 5, 6), "D": (4, 6)}
+# Echte Aufnahme: „OctoBlues“ von Kevin MacLeod (incompetech.com), CC BY 4.0, Ausschnitt 7,50–56,1 s (1. Chorus),
+# audio/octoblues-12bar.mp3. Akkorde je Takt = Ergebnis von HarmoniChords (chordgrid analyze --app, 29.11.2026):
+# Tonart A-Dur, Takt = 4,0 s ab 7,55 s. Die App erkennt den Shuffle als 3/4 – die Takte hier sind aus den
+# Akkordwechseln (4/8/12 s) abgeleitet.
+SONG = ["A", "D", "A", "A", "D", "D", "A", "A", "E", "D", "A", "A"]          # Grundton/Dur je Takt (für die Löcher)
+LABEL = ["A7", "D7", "A", "A", "D", "D7", "A", "A", "E7", "D7", "A", "A"]   # wie erkannt
+BAR_S = 4.0
+CLIP_LEAD = 0.05   # Ausschnitt beginnt 0,05 s vor Takt 1
+HOLES = {"A": (1, 2, 3, 4), "D": (4, 5, 6), "E": (4, 6)}
 # Ohne Fachwort: „draw/blow“ versteht ein Nicht-Spieler nicht -> einatmen/ausatmen.
-WAY = {"G": "breathe in on holes 1, 2, 3 and 4", "C": "breathe out on holes 4, 5 and 6", "D": "breathe in on holes 4 and 6"}
-DEG = {"G": "i", "C": "iv", "D": "v"}
+WAY = {"A": "breathe in on holes 1, 2, 3 and 4", "D": "breathe out on holes 4, 5 and 6", "E": "breathe in on holes 4 and 6"}
+DEG = {"A": "i", "D": "iv", "E": "v"}
 
 
 # Echtes Foto (Harmonica Cheatsheet, Grafiken/Harmonika.png, 1408 x 243, 10 Löcher). Lochkanten in % der Bildbreite,
 # gemessen per tools: Loch k beginnt bei 10,51 + (k-1) * 8,1675 %, Breite 5,61 %; Lochhöhe 25,1–77,0 % der Bildhöhe.
-IN_OUT = {"G": "in", "C": "out", "D": "in"}
+IN_OUT = {"A": "in", "D": "out", "E": "in"}
 
 
-BLOW = ["C", "E", "G", "C", "E", "G", "C", "E", "G", "C"]
-DRAW = ["D", "G", "B", "D", "F", "A", "B", "D", "F", "A"]
-TONES = {"G": "G · B · D", "C": "C · E · G", "D": "D · F# · A"}
+BLOW = ["D", "F#", "A", "D", "F#", "A", "D", "F#", "A", "D"]   # D-Mundharmonika
+DRAW = ["E", "A", "C#", "E", "G", "B", "C#", "E", "G", "B"]
+TONES = {"A": "A · C# · E", "D": "D · F# · A", "E": "E · G# · B"}
 
 
 def harp_photo():
@@ -55,7 +62,7 @@ def harp_photo():
             f'</div><p class="tones">Chord tones: <b></b></p>')
 
 
-bars = "".join(f'<div class="bar {DEG[c]}" data-i="{i}"><span class="n">{i + 1}</span><b>{c}</b></div>' for i, c in enumerate(SONG))
+bars = "".join(f'<div class="bar {DEG[c]}" data-i="{i}"><span class="n">{i + 1}</span><b>{LABEL[i][0]}{"<sup>7</sup>" if LABEL[i].endswith("7") else ""}</b></div>' for i, c in enumerate(SONG))
 guides = "".join(
     f'<li><a href="{href(B.guide_path(code, g))}"><strong>{e(B.G[g][code]["nav"])}</strong>'
     f'<span class="t">{e(B.G[g][code]["desc"])}</span><span class="go">Read</span></a></li>'
@@ -121,6 +128,8 @@ html, body {{ overflow-x: clip; }}
 .hole.lit {{ border-color: var(--yellow); }}
 .hole.lit .num {{ color: var(--yellow); }}
 .tones {{ text-align: center; margin: .8em 0 0; color: #aab3c6; font-size: clamp(1rem, .8rem + .6vw, 1.3rem); }}
+.credit {{ margin-top: 1em; font-size: .8rem; color: #7f889c; }}
+.credit a {{ color: #aab3c6; }}
 .tones b {{ color: #fff; letter-spacing: .03em; }}
 @media (max-width: 560px) {{ .hp {{ column-gap: 6px; }} .lab small {{ display: none; }} }}
 .say {{ text-align: center; padding: 0 20px; }}
@@ -190,12 +199,13 @@ html, body {{ overflow-x: clip; }}
 </div></section>
 
 <section class="stage" id="scene"><div class="pin">
-  <h2>Example: a blues in G, played on a C harmonica</h2>
+  <h2>Example: a blues in A, played on a D harmonica</h2>
   <div class="track"><div class="rail">{bars}</div><div class="head"></div></div>
   <div class="harps">{harp_photo()}</div>
   <div class="say"><div class="big" aria-live="polite"></div>
     <p>Scroll to move through the 12 bars. The holes marked in yellow sound the current chord – this is how the app shows them.</p>
-    <button class="listen" type="button" aria-pressed="false">▶ Play with sound</button></div>
+    <button class="listen" type="button" aria-pressed="false">▶ Play with sound</button>
+    <p class="credit">Music: “OctoBlues” by Kevin MacLeod (<a href="https://incompetech.com" rel="noopener">incompetech.com</a>), licensed under <a href="https://creativecommons.org/licenses/by/4.0/" rel="noopener">CC BY 4.0</a>, excerpt. Key and chords detected by HarmoniChords.</p></div>
 </div></section>
 
 <section class="sec">
@@ -241,11 +251,11 @@ html, body {{ overflow-x: clip; }}
 
 <script>
 (function () {{
-  var SONG = {json.dumps(SONG)}, WAY = {json.dumps(WAY)}, HOLES = {json.dumps(HOLES)}, IO = {json.dumps(IN_OUT)}, TONES = {json.dumps(TONES)};
+  var SONG = {json.dumps(SONG)}, LABEL = {json.dumps(LABEL)}, WAY = {json.dumps(WAY)}, HOLES = {json.dumps(HOLES)}, IO = {json.dumps(IN_OUT)}, TONES = {json.dumps(TONES)};
   var stage = document.querySelector(".stage"), rail = document.querySelector(".rail"), track = document.querySelector(".track");
   var bars = rail.querySelectorAll(".bar"), holes = document.querySelectorAll(".hole"), nts = document.querySelectorAll(".nt"), tones = document.querySelector(".tones b"), say = document.querySelector(".say .big");
   var btn = document.querySelector(".listen"), reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  var last = -1, playing = false, ctx = null, t0 = 0, BEAT = 60 / 96;
+  var last = -1, playing = false;
 
   function show(pos) {{
     var n = SONG.length; pos = Math.max(0, Math.min(n - 0.001, pos));
@@ -259,7 +269,7 @@ html, body {{ overflow-x: clip; }}
     var row = IO[ch] === "out" ? "blow" : "draw";
     for (var q = 0; q < nts.length; q++) nts[q].classList.toggle("lit", nts[q].parentNode.classList.contains(row) && HOLES[ch].indexOf(+nts[q].dataset.h) >= 0);
     tones.textContent = TONES[ch];
-    say.innerHTML = "Bar " + (i + 1) + ": <em>" + ch + "</em> – " + WAY[ch];
+    say.innerHTML = "Bar " + (i + 1) + ": <em>" + LABEL[i] + "</em> – " + WAY[ch];
   }}
   function onScroll() {{
     if (playing || reduce) return;
@@ -267,39 +277,20 @@ html, body {{ overflow-x: clip; }}
     show(Math.min(1, Math.max(0, -r.top / h)) * SONG.length);
   }}
 
-  // Schlichter Blues per WebAudio: Bass 1-3-5-6 je Schlag, Akkordanschlag auf 2 und 4. Leise.
-  var ROOT = {{ G: 43, C: 48, D: 50 }};
-  function hz(m) {{ return 440 * Math.pow(2, (m - 69) / 12); }}
-  function note(m, t, len, type, gain) {{
-    var o = ctx.createOscillator(), g = ctx.createGain();
-    o.type = type; o.frequency.value = hz(m);
-    g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(gain, t + 0.01); g.gain.exponentialRampToValueAtTime(0.0001, t + len);
-    o.connect(g); g.connect(ctx.destination); o.start(t); o.stop(t + len + 0.05);
-  }}
-  function schedule() {{
-    var bass = [0, 4, 7, 9];
-    SONG.forEach(function (ch, bar) {{
-      var r = ROOT[ch];
-      for (var k = 0; k < 4; k++) {{
-        var t = t0 + (bar * 4 + k) * BEAT;
-        note(r + bass[k], t, BEAT * 0.9, "triangle", 0.22);
-        if (k % 2 === 1) [12, 16, 19, 22].forEach(function (iv) {{ note(r + iv, t, 0.22, "sawtooth", 0.025); }});
-      }}
-    }});
-  }}
+  // Echte Aufnahme; die Szene folgt der Abspielzeit (Takt = BAR_S Sekunden ab CLIP_LEAD).
+  var audio = null;
   function tick() {{
     if (!playing) return;
-    var p = (ctx.currentTime - t0) / (BEAT * 4);
-    if (p >= SONG.length) {{ stop(); return; }}
+    var p = (audio.currentTime - {CLIP_LEAD}) / {BAR_S};
     show(Math.max(0, p)); requestAnimationFrame(tick);
   }}
-  function stop() {{ playing = false; btn.setAttribute("aria-pressed", "false"); btn.textContent = "▶ Play with sound"; if (ctx) {{ ctx.close(); ctx = null; }} last = -1; onScroll(); }}
+  function stop() {{ playing = false; btn.setAttribute("aria-pressed", "false"); btn.textContent = "▶ Play with sound"; if (audio) audio.pause(); last = -1; onScroll(); }}
   btn.addEventListener("click", function () {{
     if (playing) {{ stop(); return; }}
-    ctx = new (window.AudioContext || window.webkitAudioContext)();
-    t0 = ctx.currentTime + 0.15; schedule(); playing = true; last = -1;
+    if (!audio) {{ audio = new Audio("{href('/audio/octoblues-12bar.mp3')}"); audio.addEventListener("ended", stop); }}
+    audio.currentTime = 0; playing = true; last = -1;
     btn.setAttribute("aria-pressed", "true"); btn.textContent = "❚❚ Stop";
-    requestAnimationFrame(tick);
+    audio.play().then(function () {{ requestAnimationFrame(tick); }}).catch(stop);
   }});
   addEventListener("scroll", onScroll, {{ passive: true }});
   addEventListener("resize", function () {{ last = -1; onScroll(); }});
