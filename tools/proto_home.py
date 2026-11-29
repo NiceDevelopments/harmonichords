@@ -35,12 +35,24 @@ DEG = {"G": "i", "C": "iv", "D": "v"}
 IN_OUT = {"G": "in", "C": "out", "D": "in"}
 
 
+BLOW = ["C", "E", "G", "C", "E", "G", "C", "E", "G", "C"]
+DRAW = ["D", "G", "B", "D", "F", "A", "B", "D", "F", "A"]
+TONES = {"G": "G · B · D", "C": "C · E · G", "D": "D · F# · A"}
+
+
 def harp_photo():
+    left = lambda k: f"{10.51 + (k - 1) * 8.1675 + 2.805:.3f}%"   # Lochmitte
+    blow = "".join(f'<span class="nt" data-h="{k}" style="left:{left(k)}">{n}</span>' for k, n in enumerate(BLOW, 1))
+    draw = "".join(f'<span class="nt" data-h="{k}" style="left:{left(k)}">{n}</span>' for k, n in enumerate(DRAW, 1))
     holes = "".join(
-        f'<span class="hole" data-h="{k}" style="left:{10.51 + (k - 1) * 8.1675:.3f}%"><i class="num">{k}</i><i class="tag"></i></span>'
+        f'<span class="hole" data-h="{k}" style="left:{10.51 + (k - 1) * 8.1675:.3f}%"><i class="num">{k}</i></span>'
         for k in range(1, 11))
-    return (f'<div class="harp-photo"><img src="{href("/img/harmonica-photo.webp")}" width="1408" height="243" '
-            f'alt="10-hole harmonica, front view">{holes}</div>')
+    return (f'<div class="hp">'
+            f'<div class="lab out">OUT ↑<small>blow</small></div><div class="row blow">{blow}</div>'
+            f'<div class="lab hl">hole</div><div class="harp-photo"><img src="{href("/img/harmonica-photo.webp")}" width="1408" height="243" '
+            f'alt="10-hole harmonica, front view">{holes}</div>'
+            f'<div class="lab in">IN ↓<small>draw</small></div><div class="row draw">{draw}</div>'
+            f'</div><p class="tones">Chord tones: <b></b></p>')
 
 
 bars = "".join(f'<div class="bar {DEG[c]}" data-i="{i}"><span class="n">{i + 1}</span><b>{c}</b></div>' for i, c in enumerate(SONG))
@@ -70,10 +82,15 @@ html, body {{ overflow-x: clip; }}
 .p-hero .acts {{ display: flex; gap: 12px; flex-wrap: wrap; margin-top: 1.4em; opacity: 0; animation: rise .8s .5s forwards; }}
 .p-hero .btn {{ background: #151616; color: var(--yellow); box-shadow: none; border-color: #151616; }}
 .p-hero .btn.ghost {{ background: transparent; color: #151616; }}
-.p-phone {{ justify-self: center; width: min(330px, 80vw); background: #0d0f14; border-radius: 34px; padding: 10px; box-shadow: 0 40px 80px -30px rgba(0,0,0,.55);
+.p-phone {{ justify-self: center; width: min(370px, 86vw); background: #0d0f14; border-radius: 34px; padding: 10px; box-shadow: 0 40px 80px -30px rgba(0,0,0,.55);
   opacity: 0; transform: translateY(3rem) rotate(2deg); animation: rise 1s .6s cubic-bezier(.2,.7,.2,1) forwards; }}
 .p-phone .scr {{ background: #151a26; border-radius: 26px; overflow: hidden; }}
 .p-phone img {{ display: block; width: 100%; }}
+.cardwrap {{ display: grid; grid-template-columns: 50px 1fr; background: #fff; }}
+.cardwrap .side {{ position: relative; border-right: 1px solid #e3e3e3; }}
+.cardwrap .side span {{ position: absolute; right: 6px; transform: translateY(-50%); text-align: right; font-weight: 700; font-size: 11px; line-height: 1; white-space: nowrap; color: #a8653f; }}
+.cardwrap .side span.i {{ color: #1f6fae; }} .cardwrap .side span.h {{ color: #888; font-weight: 400; }}
+.cardwrap .side small {{ display: block; font-weight: 400; font-size: 10px; color: #666; }}
 @keyframes rise {{ to {{ opacity: 1; transform: none; }} }}
 @media (max-width: 860px) {{ .p-hero .wrap {{ grid-template-columns: 1fr; min-height: 0; }} }}
 
@@ -88,17 +105,24 @@ html, body {{ overflow-x: clip; }}
 .bar .n {{ font-size: .8rem; opacity: .75; }} .bar b {{ font-size: 2rem; line-height: 1; }}
 .bar.on {{ opacity: 1; transform: scale(1.06); box-shadow: 0 0 0 4px var(--yellow); }}
 .head {{ position: absolute; left: 50%; top: -14px; bottom: -14px; width: 4px; margin-left: -2px; background: var(--yellow); border-radius: 2px; }}
-.harps {{ align-self: center; justify-self: center; width: min(820px, 94vw); padding-top: 4.2em; }}
+.harps {{ align-self: center; justify-self: center; width: min(900px, 96vw); }}
+.hp {{ display: grid; grid-template-columns: auto 1fr; align-items: center; column-gap: 14px; }}
+.lab {{ font-weight: 700; font-size: clamp(.95rem, .7rem + .9vw, 1.4rem); text-align: right; line-height: 1.1; }}
+.lab small {{ display: block; font-weight: 400; font-size: .7em; color: #aab3c6; }}
+.lab.out {{ color: #f6d5bd; }} .lab.in {{ color: #8cc6f0; }} .lab.hl {{ color: #8d95a8; font-weight: 400; font-size: clamp(.8rem, .6rem + .5vw, 1rem); }}
+.row {{ position: relative; height: 2.1em; font-size: clamp(1rem, .7rem + 1.1vw, 1.6rem); }}
+.nt {{ position: absolute; top: 50%; transform: translate(-50%, -50%); font-weight: 700; color: #6e7689; padding: .05em .3em; border-radius: 8px; transition: all .15s; }}
+.blow .nt.lit {{ background: #f6d5bd; color: #151616; }}
+.draw .nt.lit {{ background: #8cc6f0; color: #151616; }}
 .harp-photo {{ position: relative; }}
 .harp-photo img {{ width: 100%; height: auto; max-width: none; display: block; }}
 .hole {{ position: absolute; top: 25.1%; height: 51.9%; width: 5.61%; border: 4px solid transparent; border-radius: 6px; box-sizing: border-box; transition: border-color .15s; }}
-.hole .num {{ position: absolute; left: 50%; bottom: calc(148.4% + .3em); transform: translateX(-50%); font-style: normal; font-weight: 700; color: #8d95a8; font-size: clamp(.85rem, .6rem + .8vw, 1.25rem); }}
-.hole .tag {{ position: absolute; left: 50%; bottom: calc(148.4% + 1.9em); transform: translateX(-50%); font-style: normal; font-weight: 700; font-size: clamp(.7rem, .5rem + .6vw, 1rem); white-space: nowrap; }}
+.hole .num {{ position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); font-style: normal; font-weight: 700; color: rgba(255,255,255,.55); font-size: clamp(.75rem, .5rem + .8vw, 1.2rem); }}
 .hole.lit {{ border-color: var(--yellow); }}
 .hole.lit .num {{ color: var(--yellow); }}
-.hole.lit.in .tag::before {{ content: "IN ↓"; color: #8cc6f0; }}
-.hole.lit.out .tag::before {{ content: "OUT ↑"; color: #f6d5bd; }}
-@media (max-width: 560px) {{ .hole .tag {{ display: none; }} .harps {{ padding-top: 2.4em; }} }}
+.tones {{ text-align: center; margin: .8em 0 0; color: #aab3c6; font-size: clamp(1rem, .8rem + .6vw, 1.3rem); }}
+.tones b {{ color: #fff; letter-spacing: .03em; }}
+@media (max-width: 560px) {{ .hp {{ column-gap: 6px; }} .lab small {{ display: none; }} }}
 .say {{ text-align: center; padding: 0 20px; }}
 .say .big {{ font-size: clamp(1.4rem, 1rem + 1.6vw, 2.2rem); font-weight: 700; color: #fff; min-height: 1.3em; }}
 .say .big em {{ font-style: normal; color: var(--yellow); }}
@@ -108,7 +132,7 @@ html, body {{ overflow-x: clip; }}
 
 /* ---------- Abschnitte */
 .sec {{ max-width: 1120px; margin: 0 auto; padding: 72px 22px 8px; }}
-.sec > h2 {{ margin-bottom: 1em; }}
+.sec > h2 {{ margin-bottom: 1em; text-align: center; }}
 /* Keine Kartenkästen: Bild + Text direkt auf dem Grund, links ausgerichtet (gegen Template-Optik) */
 .three {{ display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; }}
 .three.two {{ grid-template-columns: repeat(2, 1fr); }}
@@ -160,7 +184,8 @@ html, body {{ overflow-x: clip; }}
   </div>
   <div class="p-phone"><div class="scr">
     <img src="{href('/img/grid.webp')}" width="760" height="470" alt="Chord grid of the app: one box per beat, current beat in yellow">
-    <img src="{href('/img/harp-card.webp')}" width="760" height="508" alt="Harmonica chart of the app for F7">
+    <div class="cardwrap"><div class="side" aria-hidden="true"><span style="top:18%">Bend ↑</span><span style="top:35%" class="h">Hole</span><span style="top:46.5%">Blow ↑</span><span style="top:57.5%" class="i">Draw ↓</span><span style="top:79%" class="i">Bend ↓</span></div>
+    <img src="{href('/img/harp-card.webp')}" width="760" height="508" alt="Harmonica chart of the app for F7: bends when breathing out on top, hole numbers, blow notes, draw notes, bends when breathing in at the bottom"></div>
   </div></div>
 </div></section>
 
@@ -216,9 +241,9 @@ html, body {{ overflow-x: clip; }}
 
 <script>
 (function () {{
-  var SONG = {json.dumps(SONG)}, WAY = {json.dumps(WAY)}, HOLES = {json.dumps(HOLES)}, IO = {json.dumps(IN_OUT)};
+  var SONG = {json.dumps(SONG)}, WAY = {json.dumps(WAY)}, HOLES = {json.dumps(HOLES)}, IO = {json.dumps(IN_OUT)}, TONES = {json.dumps(TONES)};
   var stage = document.querySelector(".stage"), rail = document.querySelector(".rail"), track = document.querySelector(".track");
-  var bars = rail.querySelectorAll(".bar"), holes = document.querySelectorAll(".hole"), say = document.querySelector(".say .big");
+  var bars = rail.querySelectorAll(".bar"), holes = document.querySelectorAll(".hole"), nts = document.querySelectorAll(".nt"), tones = document.querySelector(".tones b"), say = document.querySelector(".say .big");
   var btn = document.querySelector(".listen"), reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
   var last = -1, playing = false, ctx = null, t0 = 0, BEAT = 60 / 96;
 
@@ -230,10 +255,10 @@ html, body {{ overflow-x: clip; }}
     if (i === last) return; last = i;
     for (var k = 0; k < bars.length; k++) bars[k].classList.toggle("on", k === i);
     var ch = SONG[i];
-    for (var h = 0; h < holes.length; h++) {{
-      var on = HOLES[ch].indexOf(+holes[h].dataset.h) >= 0;
-      holes[h].classList.toggle("lit", on); holes[h].classList.toggle("in", on && IO[ch] === "in"); holes[h].classList.toggle("out", on && IO[ch] === "out");
-    }}
+    for (var h = 0; h < holes.length; h++) holes[h].classList.toggle("lit", HOLES[ch].indexOf(+holes[h].dataset.h) >= 0);
+    var row = IO[ch] === "out" ? "blow" : "draw";
+    for (var q = 0; q < nts.length; q++) nts[q].classList.toggle("lit", nts[q].parentNode.classList.contains(row) && HOLES[ch].indexOf(+nts[q].dataset.h) >= 0);
+    tones.textContent = TONES[ch];
     say.innerHTML = "Bar " + (i + 1) + ": <em>" + ch + "</em> – " + WAY[ch];
   }}
   function onScroll() {{
