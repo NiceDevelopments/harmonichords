@@ -36,12 +36,13 @@ erfundene Zahlen (Genauigkeit, Nutzer, Bewertungen), Liedtexte. `check_site.py` 
 | | Wann | Aufgabe |
 |---|---|---|
 | [ ] | **vor dem ersten Push** | Datenschutz-URL in der Play Console von `…/harmonichords/` auf `…/harmonichords/privacy/` ändern (Inhaber, Play Console). Bis dahin zeigt die eingetragene URL nach dem Push auf die Startseite statt auf die Erklärung. |
+| [ ] | vor dem ersten Push | Prüfen, ob die Kapo-Funktion der Gitarre (seit 29.11.2026) im nächsten Store-Build ist – sonst Kapo-Aussagen (Startseiten Gitarre, Anleitung capo_chart) vor dem Push kürzen |
 | [ ] | vor dem ersten Push | Google Group `nicedevelopments@googlegroups.com` als Testergruppe im geschlossenen Test „Alpha“ eintragen (sonst kommen Beigetretene nicht an die App). Test-Link prüfen: `https://play.google.com/apps/testing/com.nicedevelopments.harmonichords` |
 | [ ] | nach dem Push | Search Console (Property `https://nicedevelopments.github.io/` besteht): Sitemap `…/harmonichords/sitemap.xml` einreichen, Startseite + 3 wichtigste Anleitungen zur Indexierung beantragen; Bing + IndexNow (Schlüssel im Root-Repo) |
 | [ ] | nach dem Push | Rückverweise von der Harmonica-Cheatsheet-Website auf HarmoniChords (Marketing-Hauptsitzung / Cheatsheet-Sitzung) – umgekehrt verlinkt diese Seite schon auf Cheatsheet (Kasten „More apps by Nice Developments“ + Fußzeile) |
 | [ ] | **sobald HarmoniChords öffentlich im Play Store ist** | In `tools/facts.py` `RELEASED = True` → alle Knöpfe zeigen auf den Play-Eintrag (mit Sprache und `referrer=utm_source=website…` für die Akquisitionsberichte), der Beta-Kasten wird zum Download-Kasten. Dann bauen, prüfen (`grep -r groups.google --include=*.html .` muss leer sein), pushen, IndexNow. FAQ-Antwort „Is it free?“ an den dann gültigen Gratisumfang anpassen. |
 | [ ] | 4 Wochen nach dem Push | Search Console: Impressionen je Seite/Sprache. Anleitungen in die Sprachen übersetzen, deren Startseite ≥ 50 Impressionen/28 Tage hat (wie Stay Awake). |
-| [ ] | Phase 2 | Song-Seiten „What key harmonica for <Song>“ (riesige Long-Tail-Nachfrage, siehe `D:\Claude\ChordGrid\store\website-seo-strategie.md`) – nur mit belegten Tonarten, mit der Cheatsheet-Sitzung abstimmen |
+| [ ] | Phase 2 (erst nach dem Store-Start + Nachfrage-Prüfung) | Song-Seiten „What key harmonica for <Song>“ baut **diese Website** (Absprache Marketing-Hauptsitzung 29.11.2026); jede verlinkt auf die allgemeine Cheatsheet-Seite what-key-harmonica. Keine Liedtexte, keine Noten aus fremden Quellen, nur belegte Tonarten. Details: `D:\Claude\ChordGrid\store\website-seo-strategie.md` |
 | [ ] | sobald englische App-Aufnahmen existieren | Ganze Bildschirmfotos der App auch auf den englischen Seiten zeigen (heute nur Ausschnitte, weil die Aufnahmen deutsch sind) |
 
 ## Veröffentlichen
