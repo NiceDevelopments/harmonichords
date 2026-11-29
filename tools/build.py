@@ -57,6 +57,15 @@ G = {gid: _fill(importlib.import_module(f"guides.{gid}").G) for gid in GUIDE_IDS
 GUIDE_ORDER = sorted(GUIDE_IDS, key=lambda g: G[g].get("order", 99))
 
 
+def guide_img(gid, alt=""):
+    """Bild über einer Anleitungskarte (img/guides/<id>.webp), nur wenn vorhanden."""
+    f = ROOT / "img" / "guides" / f"{gid}.webp"
+    if not f.exists():
+        return ""
+    return (f'<img class="gimg" src="{href("/img/guides/" + gid + ".webp")}" width="600" height="400" '
+            f'alt="{e(alt)}" loading="lazy" decoding="async">')
+
+
 def guide_langs(gid):
     return [c for c in LOCALES if c in G[gid]]
 
@@ -369,7 +378,7 @@ def section(code, s, idx):
         gl = [g for g in s["ids"] if g in G]
         lc = code if has_guides(code) else "en"
         cards = "".join(
-            f'<li><a class="card" href="{href(guide_path(lc, g))}"><h3>{e(G[g][lc]["h1"])}</h3><p>{e(G[g][lc]["desc"])}</p></a></li>'
+            f'<li><a class="card" href="{href(guide_path(lc, g))}">{guide_img(g)}<h3>{e(G[g][lc]["h1"])}</h3><p>{e(G[g][lc]["desc"])}</p></a></li>'
             for g in gl if lc in G[g])
         body = f'{kick}{h2}{intro}<ul class="guide-list">{cards}</ul>'
     elif t == "compare":
@@ -493,7 +502,7 @@ def guide_page(code, gid):
     rel = ""
     if related:
         rel = f'<h2>{e(u["related"])}</h2><ul class="guide-list">' + "".join(
-            f'<li><a class="card" href="{href(guide_path(code, r))}"><h3>{e(G[r][code]["h1"])}</h3><p>{e(G[r][code]["desc"])}</p></a></li>'
+            f'<li><a class="card" href="{href(guide_path(code, r))}">{guide_img(r)}<h3>{e(G[r][code]["h1"])}</h3><p>{e(G[r][code]["desc"])}</p></a></li>'
             for r in related) + "</ul>"
     out += f"""<article class="article"><div class="wrap narrow">
 <p class="crumbs"><a href="{href(home_path(code))}">HarmoniChords</a> › <a href="{href(guides_path(code))}">{e(u['nav_guides'])}</a></p>
@@ -512,7 +521,7 @@ def guides_index(code):
     path = guides_path(code)
     alts = {c: guides_path(c) for c in LOCALES if has_guides(c)}
     cards = "".join(
-        f'<li><a class="card" href="{href(guide_path(code, g))}"><h3>{e(G[g][code]["h1"])}</h3><p>{e(G[g][code]["desc"])}</p></a></li>'
+        f'<li><a class="card" href="{href(guide_path(code, g))}">{guide_img(g)}<h3>{e(G[g][code]["h1"])}</h3><p>{e(G[g][code]["desc"])}</p></a></li>'
         for g in GUIDE_ORDER if code in G[g])
     out = head(code, path, gi["title"], gi["desc"], alts) + topbar(code, "guides", alts)
     out += f"""<section class="article"><div class="wrap">

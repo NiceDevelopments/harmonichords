@@ -64,7 +64,7 @@ def harp_photo():
 
 bars = "".join(f'<div class="bar {DEG[c]}" data-i="{i}"><span class="n">{i + 1}</span><b>{LABEL[i][0]}{"<sup>7</sup>" if LABEL[i].endswith("7") else ""}</b></div>' for i, c in enumerate(SONG))
 guides = "".join(
-    f'<li><a href="{href(B.guide_path(code, g))}"><strong>{e(B.G[g][code]["nav"])}</strong>'
+    f'<li><a href="{href(B.guide_path(code, g))}">{B.guide_img(g)}<strong>{e(B.G[g][code]["nav"])}</strong>'
     f'<span class="t">{e(B.G[g][code]["desc"])}</span><span class="go">Read</span></a></li>'
     for g in B.GUIDE_ORDER)
 
@@ -150,6 +150,13 @@ html, body {{ overflow-x: clip; }}
 .three b {{ display: block; font-size: 1.15rem; margin-bottom: .2em; }}
 .three a {{ font-weight: 700; }}
 @media (max-width: 860px) {{ .three, .three.two {{ grid-template-columns: 1fr; }} }}
+.mock-start {{ background: #f1efe9; color: #151616; border-radius: 12px; margin-bottom: 14px; overflow: hidden; font-size: 12px; padding-bottom: 8px; }}
+.ms-top {{ display: flex; align-items: center; gap: 10px; background: #fff; padding: 10px 14px; border-bottom: 1px solid #ddd8cc; font-size: 15px; }}
+.ms-top img {{ border-radius: 7px; }}
+.ms-tiles {{ display: grid; grid-template-columns: 1fr 1fr; gap: 10px; padding: 14px 14px 6px; }}
+.ms-tile {{ background: #fff; border: 1px solid #ddd8cc; border-radius: 12px; padding: 14px 6px 12px; text-align: center; font-weight: 700; font-size: 15px; }}
+.ms-tile svg {{ display: block; width: 34px; height: 34px; margin: 0 auto 6px; fill: #8b6600; }}
+.mock-start p {{ margin: 6px 14px; color: #5a564c; line-height: 1.4; }}
 .facts {{ display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 32px; list-style: none; padding: 0; margin: 0; max-width: 46rem; }}
 .facts li {{ border-top: 1px solid var(--rule); padding: .7em 0; }}
 @media (max-width: 560px) {{ .facts {{ grid-template-columns: 1fr; }} }}
@@ -160,6 +167,7 @@ html, body {{ overflow-x: clip; }}
 @keyframes belt {{ to {{ transform: translateX(-50%); }} }}
 .belt a {{ display: grid; grid-template-rows: auto 1fr auto; gap: 8px; width: 270px; height: 100%; padding: 20px; background: var(--raised); border: 1px solid var(--rule); border-radius: 20px; color: var(--ink); text-decoration: none; transition: transform .2s, border-color .2s; }}
 .belt a:hover, .belt a:focus-visible {{ transform: translateY(-5px); border-color: #c9a800; }}
+.belt img.gimg {{ width: calc(100% + 40px); max-width: none; margin: -20px -20px 6px; border-radius: 20px 20px 0 0; aspect-ratio: 3 / 2; object-fit: cover; }}
 .belt .t {{ color: var(--soft); font-size: .92rem; line-height: 1.45; }}
 .belt .go {{ justify-self: start; font-weight: 700; font-size: .92rem; text-decoration: underline; text-underline-offset: .2em; color: var(--link); }}
 
@@ -211,7 +219,12 @@ html, body {{ overflow-x: clip; }}
 <section class="sec">
   <h2>From audio file to chord grid in three steps</h2>
   <div class="three">
-    <figure><img src="{href('/img/grid.webp')}" width="760" height="470" alt="Chord grid" loading="lazy"><b>1. Open a song</b>Choose an audio file (MP3, WAV, FLAC, M4A, OGG) or record with the microphone.</figure>
+    <figure><div class="mock-start" role="img" aria-label="Start screen of the app with the buttons Record and Open file">
+      <div class="ms-top"><img src="{href('/img/icon-64.png')}" width="30" height="30" alt=""><b>HarmoniChords</b></div>
+      <div class="ms-tiles"><div class="ms-tile"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 14a3 3 0 0 0 3-3V5a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.92V21h2v-3.08A7 7 0 0 0 19 11h-2z"/></svg>Record</div>
+      <div class="ms-tile"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-8l-2-2z"/></svg>Open file</div></div>
+      <p>No songs yet. Record something or open an audio file – HarmoniChords detects key, time and chords and shows them as a grid.</p>
+    </div><b>1. Open a song</b>Choose an audio file (MP3, WAV, FLAC, M4A, OGG) or record with the microphone.</figure>
     <figure><img src="{href('/img/grid-numbers.webp')}" width="760" height="470" alt="Chord grid with numbers" loading="lazy"><b>2. Wait about a minute</b>The app detects key, tempo, time signature and chords. Everything runs on your phone.</figure>
     <figure><img src="{href('/img/harp-card.webp')}" width="760" height="508" alt="Harmonica chart" loading="lazy"><b>3. Play along</b>The grid follows the song. Below it you see the holes for the current chord.</figure>
   </div>
