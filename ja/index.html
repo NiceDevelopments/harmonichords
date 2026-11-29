@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HarmoniChords｜どんな曲にもハーモニカで合わせるコード解析アプリ</title>
+<meta name="description" content="どんな曲にも10穴ハーモニカ（ブルースハープ）で合わせられます。曲のキーとコード進行を解析し、合うハーモニカのキーと吹く穴を表示。Android・オフライン対応。">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://nicedevelopments.github.io/harmonichords/ja/">
+<link rel="alternate" hreflang="en" href="https://nicedevelopments.github.io/harmonichords/">
+<link rel="alternate" hreflang="de" href="https://nicedevelopments.github.io/harmonichords/de/">
+<link rel="alternate" hreflang="es" href="https://nicedevelopments.github.io/harmonichords/es/">
+<link rel="alternate" hreflang="pt" href="https://nicedevelopments.github.io/harmonichords/pt/">
+<link rel="alternate" hreflang="fr" href="https://nicedevelopments.github.io/harmonichords/fr/">
+<link rel="alternate" hreflang="it" href="https://nicedevelopments.github.io/harmonichords/it/">
+<link rel="alternate" hreflang="ja" href="https://nicedevelopments.github.io/harmonichords/ja/">
+<link rel="alternate" hreflang="x-default" href="https://nicedevelopments.github.io/harmonichords/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="HarmoniChords">
+<meta property="og:title" content="HarmoniChords｜どんな曲にもハーモニカで合わせるコード解析アプリ">
+<meta property="og:description" content="どんな曲にも10穴ハーモニカ（ブルースハープ）で合わせられます。曲のキーとコード進行を解析し、合うハーモニカのキーと吹く穴を表示。Android・オフライン対応。">
+<meta property="og:url" content="https://nicedevelopments.github.io/harmonichords/ja/">
+<meta property="og:image" content="https://nicedevelopments.github.io/harmonichords/img/og.png">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#FAD204">
+<link rel="icon" href="/harmonichords/favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="/harmonichords/apple-touch-icon.png">
+<link rel="preload" href="/harmonichords/fonts/heros-bold.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/harmonichords/css/site.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "HarmoniChords", "operatingSystem": "Android", "applicationCategory": "MultimediaApplication", "description": "どんな曲にも10穴ハーモニカ（ブルースハープ）で合わせられます。曲のキーとコード進行を解析し、合うハーモニカのキーと吹く穴を表示。Android・オフライン対応。", "url": "https://nicedevelopments.github.io/harmonichords/ja/", "inLanguage": "ja", "image": "https://nicedevelopments.github.io/harmonichords/img/icon-512.png", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}, "publisher": {"@type": "Organization", "name": "Nice Developments"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "どのハーモニカが必要ですか？", "acceptedAnswer": {"@type": "Answer", "text": "10穴ハーモニカ（ブルースハープ）なら何でも使えます。曲に合うキーはHarmoniChordsが教えてくれます。ブルース、ロック、たいていのポップスでは2ndポジションで、たとえばキーGの曲ならCのハーモニカです。キーの選び方はハーモニカとギターのキー対応表で詳しく解説しています。"}}, {"@type": "Question", "name": "どんな曲でも使えますか？", "acceptedAnswer": {"@type": "Answer", "text": "スマホ内の音声ファイル（MP3, WAV, FLAC, M4A/AAC, OGG）、ほかのアプリから共有したファイル、自分で録音した音源に使えます。自動判定は完璧ではありません。音が密なミックス、ライブ録音、とても複雑なハーモニーでは、ときどき違うコードが出ることがあります。その場合はコードの枠を長押しして修正してください。"}}, {"@type": "Question", "name": "インターネット接続は必要ですか？", "acceptedAnswer": {"@type": "Answer", "text": "いいえ。解析はすべてスマホの中で行われます。クラウドもアカウントも不要です。"}}, {"@type": "Question", "name": "解析にはどれくらい時間がかかりますか？", "acceptedAnswer": {"@type": "Answer", "text": "最近のスマホなら、一般的な曲で約1分です。AIによる精度向上が続いている間も、もう演奏を始められます。"}}, {"@type": "Question", "name": "HarmoniChordsは無料ですか？", "acceptedAnswer": {"@type": "Answer", "text": "ベータ版は無料です。正式リリース後は無料版と、追加機能のための任意の買い切り購入を用意する予定です。サブスクリプションも広告もありません。"}}, {"@type": "Question", "name": "iPhone版はありますか？", "acceptedAnswer": {"@type": "Answer", "text": "まだありません。HarmoniChordsはAndroid向けに提供しています。"}}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">本文へスキップ</a>
+<header class="top"><div class="wrap">
+<a class="brand" href="/harmonichords/ja/"><img src="/harmonichords/img/icon-64.png" width="34" height="34" alt="">HarmoniChords</a>
+<nav aria-label="メインメニュー"><a href="/harmonichords/ja/" aria-current="page">ハーモニカ</a><a href="/harmonichords/ja/guitar/">ギター</a><a href="/harmonichords/ja/piano/">ピアノ</a><a href="/harmonichords/guides/">ガイド</a></nav>
+<span class="spacer"></span>
+<details class="lang"><summary>🌐 <span class="lname">日本語</span><span class="lcode">JA</span></summary><ul><li><a href="/harmonichords/" hreflang="en" lang="en">English</a></li><li><a href="/harmonichords/de/" hreflang="de" lang="de">Deutsch</a></li><li><a href="/harmonichords/es/" hreflang="es" lang="es">Español</a></li><li><a href="/harmonichords/pt/" hreflang="pt" lang="pt">Português</a></li><li><a href="/harmonichords/fr/" hreflang="fr" lang="fr">Français</a></li><li><a href="/harmonichords/it/" hreflang="it" lang="it">Italiano</a></li><li><a href="/harmonichords/ja/" hreflang="ja" lang="ja">日本語</a></li></ul></details>
+<a class="btn btn-small" href="#get">ベータ版へ</a>
+</div></header>
+<main id="main">
+<section class="hero"><div class="wrap">
+<div><span class="eyebrow">ハーモニカ奏者のためのコード解析アプリ</span><h1>曲を聴かせるだけ。すべてのコードがハーモニカの上に。</h1><p class="lead">HarmoniChordsはどんな曲や録音でも聴き取り、キーとすべてのコードを判定します。そして、どのキーのハーモニカを持てばいいか、どの穴を吹き・吸い・ベンドすればいいかを、曲に合わせて拍ごとに表示します。</p>
+<div class="actions"><a class="btn" href="#get">無料ベータに参加する</a><a class="btn ghost" href="#how">使い方</a></div>
+<ul class="badges"><li>Android</li><li>オフライン対応</li><li>アカウント不要</li><li>広告なし</li></ul></div>
+<div><div class="demo" id="demo" data-blow="吹く" data-draw="吸う" data-bends="ベンド" data-play="デモを再生" data-pause="デモを一時停止" role="figure" aria-label="デモ：Gの12小節ブルース。コードグリッドと、Cハーモニカで合う穴を表示">
+<div class="demo-head"><b>Blues in G</b><span>96 BPM · 4/4</span>
+<span class="modes" role="group" aria-label="表示"><button type="button" data-mode="chords" aria-pressed="true">コード</button><button type="button" data-mode="numbers" aria-pressed="false">1 · 4 · 5</button></span>
+<span class="pill">2ndポジ · Cハープ</span></div>
+<div class="grid" aria-hidden="true"></div>
+<div class="harp"><div class="title"><b></b><span>Cハーモニカ</span></div><table aria-hidden="true"></table>
+<div class="legend"><span><i style="background:#3a8fd6"></i>ルート</span><span><i style="background:#8cc6f0"></i>3度</span><span><i style="background:#cfe8fa"></i>5度</span><span><i style="background:#A84F53"></i>7度</span></div></div>
+<div class="demo-ctrl"><button type="button" aria-label="デモを再生">▶</button><span class="bar"><i></i></span><span>画面のみのデモ（音は出ません）</span></div>
+</div><p class="demo-caption">曲の再生中、HarmoniChordsはこう表示します。いまの拍は黄色、その下にコードに合う穴。</p></div>
+</div></section>
+<section class="block"><div class="wrap"><div class="cols two"><div><p class="kicker">こんな経験はありませんか？</p><h2>曲に合わせて吹きたい。でも、何から始めればいいのか。</h2><p>音楽理論はHarmoniChordsが裏でこなします。あなたはハーモニカに集中するだけ。</p></div><ul class="pain"><li>バンドが曲を始めても、キーを教えてくれる人がいない。どのハーモニカを使うかなんてなおさら。</li><li>メロディーのタブ譜は見つかっても、その下のコードはどこにも書いていない。</li><li>コードアプリが見せてくれるのはギターの押さえ方。ハーモニカにあるのはフレットではなく穴です。</li><li>2ndポジションは分かっていても、演奏中にコードを1つずつ頭の中で置き換えている。</li></ul></div></div></section>
+<span id="how"></span><section class="block"><div class="wrap"><p class="kicker">使い方</p><h2>録音から演奏まで、約1分</h2><div class="cols"><div class="card"><span class="step-n">1</span><h3>曲を開く</h3><p>音声ファイル（MP3, WAV, FLAC, M4A/AAC, OGG）を選ぶか、ほかのアプリから共有するか、マイクでリハーサルやセッション、レッスンを録音します。</p></div><div class="card"><span class="step-n">2</span><h3>聴かせる</h3><p>HarmoniChordsがキー、テンポ（BPM）、拍子、コードを拍ごとに判定します。スマホの中だけで、インターネットは不要です。</p></div><div class="card"><span class="step-n">3</span><h3>一緒に演奏する</h3><p>コードグリッドが曲を追いかけます。その下のハーモニカ図には、いまのコードの穴が表示され、ルート・3度・5度・7度が色分けされます。</p></div></div></div></section>
+<section class="block alt"><div class="wrap"><div class="cols two"><div><p class="kicker">ハーモニカのために</p><h2>すべてのコードを、10個の穴の上に</h2><p>コードごとに専用のハーモニカ図を表示します。吹き音と吸い音、ベンドとオーバーブロー、そしてコードトーンを強調表示。いま鳴らしていい音と避けたい音が、ひと目で分かります。</p><ul class="feat"><li>合うハーモニカのキーを提案（2ndポジション）</li><li>1st、3rd、そのほかのポジションにも切り替え可能</li><li>チューニング：Richter, Paddy Richter, Natural Minor, Harmonic Minor, Wilde Rock, PowerDraw</li><li>セブンスはワンタップでオン・オフ</li><li>コードの枠をポジションの色で表示</li><li>長押しでどのコードでも修正可能</li></ul></div><img class="shot" src="/harmonichords/img/harp-card.webp" width="760" height="508" alt="HarmoniChordsのF7のハーモニカ図：1〜10番の穴の吹き音と吸い音、ベンドとオーバーブロー。ルート・3度・5度を色分け" loading="lazy" decoding="async"></div></div></section>
+<section class="block"><div class="wrap"><div class="cols two"><img class="shot" src="/harmonichords/img/grid-numbers.webp" width="760" height="470" alt="HarmoniChordsのコードグリッド（数字表示）：拍ごとに1マス、コード名の代わりに4⁷や1⁷、いまの拍は黄色" loading="lazy" decoding="async"><div><p class="kicker">数字で考える</p><h2>G – C – D ではなく 1 – 4 – 5</h2><p>コードグリッドをコード名から相対的な数字やローマ数字に切り替えられます。Gのブルースは 1 – 4 – 5 に。どのキーでも同じ形で、ハーモニカのポジションの考え方と同じです。</p><ul class="feat"><li>コード名、数字、ローマ数字</li><li>ベーシック・スタンダード・詳細：AmからAm7/Cまで</li><li>最大±12半音の移調（音源も追従可能）</li><li>テンポ50〜150 %、音程はそのまま</li><li>1小節やセクション全体をループ</li><li>コードをタップするとその位置へジャンプ</li></ul><p style="margin-top:1em"><a class="more" href="/harmonichords/guides/nashville-number-system/">数字表記（ナッシュビル・ナンバー）のしくみ →</a></p></div></div></div></section>
+<section class="block"><div class="wrap"><p class="kicker">HarmoniChordsを選ぶ理由</p><h2>コードアプリはフレットで考え、ハーモニカの早見表は曲を聴いてくれない。</h2><p>これまでは道具が2つ必要でした。コードを判定するアプリ（ギターやピアノ向け）と、そのコードをハーモニカに置き換えるための早見表です。しかも演奏しながら頭の中で。HarmoniChordsなら、その両方を同時にこなします。</p><div class="table-wrap"><table class="compare"><thead><tr><th></th><th>HarmoniChords</th><th>一般的なコード解析アプリ</th><th>ハーモニカ早見表アプリ</th></tr></thead><tbody><tr><td>音源のコードを判定</td><td>✓</td><td>✓</td><td>–</td></tr><tr><td>コードごとにハーモニカの穴を表示</td><td>✓</td><td>–</td><td>✓（コードを1つずつ調べる）</td></tr><tr><td>合うハーモニカのキーを提案</td><td>✓</td><td>–</td><td>一部</td></tr><tr><td>ギターやピアノのコード図も</td><td>✓</td><td>✓</td><td>–</td></tr><tr><td>オフライン、アカウント不要</td><td>✓</td><td>多くは不可</td><td>おおむね可</td></tr></tbody></table></div><p class="cta-note">アプリの種類ごとの一般的な比較であり、個別の製品の比較ではありません。</p></div></section>
+<section class="block alt"><div class="wrap"><p class="kicker">ハーモニカだけではありません</p><h2>ギターやピアノも弾きますか？ 同じ曲を、あなたの楽器で。</h2><div class="inst"><a class="card" href="/harmonichords/ja/guitar/"><img class="shot" src="/harmonichords/img/guitar-card.webp" width="760" height="394" alt="指番号つきのF7とC7のギターコード図" loading="lazy" decoding="async"><h3>ギター – ハーモニカホルダーがあってもなくても</h3><p>指番号つきのコード図、カポ、変則チューニングに対応。ネックホルダーでハーモニカも吹くなら、ワンタップでハーモニカの穴の表示に切り替わります。</p><span class="more">詳しく見る →</span></a><a class="card" href="/harmonichords/ja/piano/"><img class="shot" src="/harmonichords/img/piano-card.webp" width="760" height="394" alt="コードトーンを色分けしたF7とC7のピアノ鍵盤図" loading="lazy" decoding="async"><h3>ピアノ・キーボード</h3><p>すべてのコードを鍵盤図で表示。リードシート用の数字やローマ数字も。</p><span class="more">詳しく見る →</span></a></div></div></section>
+<section class="block alt"><div class="wrap"><p class="kicker">プライバシー重視の設計</p><h2>あなたの音楽はスマホの中から出ません</h2><p>解析はすべて端末上で行われます。だから、リハーサルの録音やレッスン、まだ発表していない自作曲にもぴったりです。</p><ul class="feat"><li>インターネット接続は不要</li><li>クラウドへのアップロードなし</li><li>アカウント登録なし</li><li>広告なし、トラッキングなし</li><li>アプリは21言語に対応</li><li>修正したコードは曲と一緒に保存</li></ul></div></section>
+<section class="block"><div class="wrap"><div class="narrow"><h2>よくある質問</h2><div class="faq"><details><summary>どのハーモニカが必要ですか？</summary><p>10穴ハーモニカ（ブルースハープ）なら何でも使えます。曲に合うキーはHarmoniChordsが教えてくれます。ブルース、ロック、たいていのポップスでは2ndポジションで、たとえばキーGの曲ならCのハーモニカです。キーの選び方は<a href="/harmonichords/guides/harmonica-guitar-key-chart/">ハーモニカとギターのキー対応表</a>で詳しく解説しています。</p></details><details><summary>どんな曲でも使えますか？</summary><p>スマホ内の音声ファイル（MP3, WAV, FLAC, M4A/AAC, OGG）、ほかのアプリから共有したファイル、自分で録音した音源に使えます。自動判定は完璧ではありません。音が密なミックス、ライブ録音、とても複雑なハーモニーでは、ときどき違うコードが出ることがあります。その場合はコードの枠を長押しして修正してください。</p></details><details><summary>インターネット接続は必要ですか？</summary><p>いいえ。解析はすべてスマホの中で行われます。クラウドもアカウントも不要です。</p></details><details><summary>解析にはどれくらい時間がかかりますか？</summary><p>最近のスマホなら、一般的な曲で約1分です。AIによる精度向上が続いている間も、もう演奏を始められます。</p></details><details><summary>HarmoniChordsは無料ですか？</summary><p>ベータ版は無料です。正式リリース後は無料版と、追加機能のための任意の買い切り購入を用意する予定です。サブスクリプションも広告もありません。</p></details><details><summary>iPhone版はありますか？</summary><p>まだありません。HarmoniChordsはAndroid向けに提供しています。</p></details></div></div></div></section>
+<section class="block" id="get"><div class="wrap"><div class="beta">
+<div><p class="kicker">Android版 無料ベータ</p><h2>いち早くHarmoniChordsで演奏してみませんか</h2><p>HarmoniChordsは現在Google Playでクローズドテスト中です。テスターグループに参加すれば、今日から無料でインストールできます。</p><ol><li>Googleグループ <strong>Nice Developments</strong> に参加します（Googleアカウントでワンクリック）。</li><li><a href="https://play.google.com/apps/testing/com.nicedevelopments.harmonichords" rel="noopener">Google Playのテストページ</a>を開き、<strong>テスターになる</strong> をタップします。</li><li>Google PlayからHarmoniChordsをインストールすれば完了です。</li></ol></div>
+<div class="beta-actions"><a class="btn step-btn" href="https://groups.google.com/g/nicedevelopments" target="_blank" rel="noopener"><span class="n">1</span>テスターグループに参加する</a><a class="btn ghost step-btn" href="https://play.google.com/apps/testing/com.nicedevelopments.harmonichords" target="_blank" rel="noopener"><span class="n">2</span>Google Playのテストページ</a><p class="cta-note" style="color:#3b3410">無料です。グループはいつでも退会できます。</p></div>
+</div></div></section><section class="block"><div class="wrap"><p class="kicker">ガイド</p><h2>その裏にある理論を学ぶ</h2><ul class="guide-list"><li><a class="card" href="/harmonichords/guides/harmonica-guitar-key-chart/"><h3>Harmonica guitar key chart: which harmonica for which song key</h3><p>Harmonica guitar key chart for all 12 keys: which harmonica to use in 1st, 2nd and 3rd position, minor songs, capo shapes and typical guitar combos.</p></a></li><li><a class="card" href="/harmonichords/guides/play-harmonica-along-with-songs/"><h3>How to play harmonica along with songs</h3><p>Play harmonica along with songs and backing tracks: find the key, pick the right harmonica, learn which holes fit each chord and jam in a blues band.</p></a></li><li><a class="card" href="/harmonichords/guides/how-to-find-the-key-of-a-song/"><h3>How to find the key of a song</h3><p>How to find the key of a song: hear the home note, read the key from the chords with a chart of all 12 major keys, or let a song key finder do it.</p></a></li><li><a class="card" href="/harmonichords/guides/harmonica-and-guitar-at-the-same-time/"><h3>How to play harmonica and guitar at the same time</h3><p>How to play harmonica and guitar at the same time: set up a neck holder, pick your first harmonica, build coordination and find the holes for each chord.</p></a></li></ul></div></section>
+<section class="block"><div class="wrap"><div class="card sister">
+<img src="/harmonichords/img/cheatsheet-icon.png" width="72" height="72" alt="" loading="lazy">
+<div><p class="kicker">Nice Developmentsのほかのアプリ</p><h3>Harmonica Cheatsheet</h3><p>ハーモニカ全12キーのスケール、ポジション、コードトーンをひと目で。曲なしで練習するときの相棒です。<a href="https://play.google.com/store/apps/details?id=com.nicedevelopments.cheatsheet&amp;hl=ja" rel="noopener">Google Play</a>でも公開中。</p></div>
+<div><a class="btn ghost" href="https://harmonica-cheatsheet.netlify.app/" rel="noopener">Harmonica Cheatsheetを見る</a></div>
+</div></div></section></main>
+<footer><div class="wrap">
+<div><p><strong>HarmoniChords</strong> – ハーモニカ・ギター・ピアノで、曲のすべてのコードを見せてくれるコード解析アプリ。</p>
+<p>Nice Developmentsのほかのアプリ：<a href="https://harmonica-cheatsheet.netlify.app/" rel="noopener">Harmonica Cheatsheet</a> – すべてのキーのスケール、ポジション、コードトーンを一覧できます。</p>
+<p>© 2026 Nice Developments · <a href="/harmonichords/privacy/">プライバシーポリシー</a></p></div>
+<div><h4>ガイド</h4><ul><li><a href="/harmonichords/guides/harmonica-guitar-key-chart/" hreflang="en">Harmonica key chart</a></li><li><a href="/harmonichords/guides/harmonica-and-guitar-at-the-same-time/" hreflang="en">Harmonica and guitar</a></li><li><a href="/harmonichords/guides/play-harmonica-along-with-songs/" hreflang="en">Play harmonica along</a></li><li><a href="/harmonichords/guides/how-to-find-the-key-of-a-song/" hreflang="en">Find the key of a song</a></li><li><a href="/harmonichords/guides/find-chords-of-a-song/" hreflang="en">Find the chords of a song</a></li><li><a href="/harmonichords/guides/nashville-number-system/" hreflang="en">Nashville number system</a></li><li><a href="/harmonichords/guides/roman-numeral-chords/" hreflang="en">Roman numeral chords</a></li><li><a href="/harmonichords/guides/capo-chart/" hreflang="en">Capo chart</a></li></ul></div>
+<div><h4>アプリ</h4><ul>
+<li><a href="/harmonichords/ja/">ハーモニカ</a></li>
+<li><a href="/harmonichords/ja/guitar/">ギター</a></li>
+<li><a href="/harmonichords/ja/piano/">ピアノ</a></li>
+<li><a href="#get">ベータ版へ</a></li></ul></div>
+</div></footer>
+<script src="/harmonichords/js/demo.js" defer></script>
+</body>
+</html>

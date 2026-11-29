@@ -1,0 +1,54 @@
+# HarmoniChords – Website
+
+Produktseite und kleiner Wissens-Hub der Android-App **HarmoniChords** (Akkorderkennung mit Griffbildern für
+Mundharmonika, Gitarre und Klavier). Repository `NiceDevelopments/harmonichords`, GitHub Pages aus `main`/Wurzel.
+
+**Adresse:** <https://nicedevelopments.github.io/harmonichords/> – Englisch an der Wurzel, weitere Sprachen unter
+`/<code>/` (de, es, pt, fr, it, ja). Datenschutz: `/privacy/` und `/datenschutz/` (handgeschrieben, `noindex`).
+
+## Bauen und prüfen
+
+```
+python -I tools/build.py        # erzeugt alle index.html, sitemap.xml, robots.txt
+python -I tools/check_site.py   # Links, Bilder, JSON-LD, hreflang, Titel/Beschreibung, verbotene Wörter
+python -I tools/serve.py        # Vorschau: http://localhost:8765/harmonichords/
+python tools/prep_images.py     # nur bei neuen App-Aufnahmen (braucht Pillow)
+```
+
+Die erzeugten `index.html` nie direkt ändern. Texte:
+
+| Datei | Inhalt |
+|---|---|
+| `tools/facts.py` | **Fahrplan-Schalter `RELEASED`**, Links (Google Group, Test-Link, Play, Harmonica Cheatsheet), Fakten |
+| `tools/content_<sprache>.py` | Startseiten Mundharmonika / Gitarre / Klavier, Oberflächentexte, Beta-Kasten |
+| `tools/guides/<id>.py` | eine Anleitung, alle Sprachen darin; Format und Regeln: `tools/guides/_SCHEMA.md` |
+| `js/demo.js` | Live-Demo (12-Takt-Blues in G auf C-Harp) und Kapo-Rechner |
+| `css/site.css` | einziges Stylesheet; Schrift TeX Gyre Heros (GUST Font License) wie in der App |
+
+Bilder in `img/` sind echte Emulator-Aufnahmen der App (deutsche Oberfläche). Für fremdsprachige Seiten werden nur
+sprachneutrale Ausschnitte genutzt (Mundharmonika-Karte, Raster, Griffbilder, Klaviatur).
+
+**Verboten in allen Texten:** YouTube/Spotify o. ä. als Quelle der App (die Store-Fassung hat keinen Online-Import),
+erfundene Zahlen (Genauigkeit, Nutzer, Bewertungen), Liedtexte. `check_site.py` prüft YouTube/Spotify automatisch.
+
+## Fahrplan
+
+| | Wann | Aufgabe |
+|---|---|---|
+| [ ] | **vor dem ersten Push** | Datenschutz-URL in der Play Console von `…/harmonichords/` auf `…/harmonichords/privacy/` ändern (Inhaber, Play Console). Bis dahin zeigt die eingetragene URL nach dem Push auf die Startseite statt auf die Erklärung. |
+| [ ] | vor dem ersten Push | Google Group `nicedevelopments@googlegroups.com` als Testergruppe im geschlossenen Test „Alpha“ eintragen (sonst kommen Beigetretene nicht an die App). Test-Link prüfen: `https://play.google.com/apps/testing/com.nicedevelopments.harmonichords` |
+| [ ] | nach dem Push | Search Console (Property `https://nicedevelopments.github.io/` besteht): Sitemap `…/harmonichords/sitemap.xml` einreichen, Startseite + 3 wichtigste Anleitungen zur Indexierung beantragen; Bing + IndexNow (Schlüssel im Root-Repo) |
+| [ ] | nach dem Push | Rückverweise von der Harmonica-Cheatsheet-Website auf HarmoniChords (Marketing-Hauptsitzung / Cheatsheet-Sitzung) – umgekehrt verlinkt diese Seite schon auf Cheatsheet (Kasten „More apps by Nice Developments“ + Fußzeile) |
+| [ ] | **sobald HarmoniChords öffentlich im Play Store ist** | In `tools/facts.py` `RELEASED = True` → alle Knöpfe zeigen auf den Play-Eintrag (mit Sprache und `referrer=utm_source=website…` für die Akquisitionsberichte), der Beta-Kasten wird zum Download-Kasten. Dann bauen, prüfen (`grep -r groups.google --include=*.html .` muss leer sein), pushen, IndexNow. FAQ-Antwort „Is it free?“ an den dann gültigen Gratisumfang anpassen. |
+| [ ] | 4 Wochen nach dem Push | Search Console: Impressionen je Seite/Sprache. Anleitungen in die Sprachen übersetzen, deren Startseite ≥ 50 Impressionen/28 Tage hat (wie Stay Awake). |
+| [ ] | Phase 2 | Song-Seiten „What key harmonica for <Song>“ (riesige Long-Tail-Nachfrage, siehe `D:\Claude\ChordGrid\store\website-seo-strategie.md`) – nur mit belegten Tonarten, mit der Cheatsheet-Sitzung abstimmen |
+| [ ] | sobald englische App-Aufnahmen existieren | Ganze Bildschirmfotos der App auch auf den englischen Seiten zeigen (heute nur Ausschnitte, weil die Aufnahmen deutsch sind) |
+
+## Veröffentlichen
+
+```
+git add -A && git commit -m "…" && git push origin main
+gh api repos/NiceDevelopments/harmonichords/pages --jq '.status, .html_url'
+```
+
+Alle internen Verweise beginnen mit `/harmonichords/` – das Repository nicht umbenennen.
