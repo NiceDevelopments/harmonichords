@@ -1,0 +1,290 @@
+"""Probebau: Startseite mit Scroll-Szene (Vorlage NoteScan, D:/Claude/App-Marketing/notescan-website/docs/
+scroll-startseite-vorlage.md). Nur Englisch, noindex, nicht in der Sitemap.
+
+    python -I tools/proto_home.py   ->  _proto/index.html   (Vorschau: http://localhost:8765/harmonichords/_proto/)
+
+Szene: 12-Takt-Blues in G auf der C-Mundharmonika (2. Position). Das Scrollen schiebt die Takte unter einem
+Spielkopf durch; darunter leuchten auf einer gezeichneten 10-Loch-Mundharmonika die Löcher zum Akkord.
+Akkord -> Löcher (C-Harp, nachgerechnet): G = Ziehen 1–4 (D G B D), C = Blasen 4–6 (C E G), D = Ziehen 4 + 6 (D, A).
+Knopf „Play with sound“: schlichter Blues per WebAudio (kein Audio-Download), die Szene folgt dann der Zeit.
+"""
+import html
+import json
+import pathlib
+import sys
+
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT / "tools"))
+sys.path.insert(0, "D:/Claude/ChordGrid/store/graphics/src")
+import build as B  # noqa: E402
+
+e = html.escape
+code = "en"
+U = B.C[code]["ui"]
+href = B.href
+
+SONG = ["G", "C", "G", "G", "C", "C", "G", "G", "D", "C", "G", "D"]
+HOLES = {"G": (1, 2, 3, 4), "C": (4, 5, 6), "D": (4, 6)}
+# Ohne Fachwort: „draw/blow“ versteht ein Nicht-Spieler nicht -> einatmen/ausatmen.
+WAY = {"G": "breathe in on holes 1, 2, 3 and 4", "C": "breathe out on holes 4, 5 and 6", "D": "breathe in on holes 4 and 6"}
+DEG = {"G": "i", "C": "iv", "D": "v"}
+
+
+# Echtes Foto (Harmonica Cheatsheet, Grafiken/Harmonika.png, 1408 x 243, 10 Löcher). Lochkanten in % der Bildbreite,
+# gemessen per tools: Loch k beginnt bei 10,51 + (k-1) * 8,1675 %, Breite 5,61 %; Lochhöhe 25,1–77,0 % der Bildhöhe.
+IN_OUT = {"G": "in", "C": "out", "D": "in"}
+
+
+def harp_photo():
+    holes = "".join(
+        f'<span class="hole" data-h="{k}" style="left:{10.51 + (k - 1) * 8.1675:.3f}%"><i class="num">{k}</i><i class="tag"></i></span>'
+        for k in range(1, 11))
+    return (f'<div class="harp-photo"><img src="{href("/img/harmonica-photo.webp")}" width="1408" height="243" '
+            f'alt="10-hole harmonica, front view">{holes}</div>')
+
+
+bars = "".join(f'<div class="bar {DEG[c]}" data-i="{i}"><span class="n">{i + 1}</span><b>{c}</b></div>' for i, c in enumerate(SONG))
+guides = "".join(
+    f'<li><a href="{href(B.guide_path(code, g))}"><strong>{e(B.G[g][code]["nav"])}</strong>'
+    f'<span class="t">{e(B.G[g][code]["desc"])}</span><span class="go">Read</span></a></li>'
+    for g in B.GUIDE_ORDER)
+
+page = f"""<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>HarmoniChords – prototype home page</title>
+<link rel="icon" href="{href('/favicon.png')}" type="image/png">
+<link rel="stylesheet" href="{href('/css/site.css')}">
+<style>
+html, body {{ overflow-x: clip; }}
+/* ---------- Held */
+.p-hero {{ background: var(--yellow); color: #151616; overflow: hidden; }}
+.p-hero .wrap {{ display: grid; grid-template-columns: 1.1fr .9fr; gap: 40px; align-items: center; min-height: 82vh; padding-top: 40px; padding-bottom: 40px; }}
+.p-hero h1 {{ font-size: clamp(2.4rem, 1.4rem + 4vw, 4.6rem); line-height: 1.02; letter-spacing: -.02em; margin: 0 0 .4em; }}
+.p-hero h1 span {{ display: block; opacity: 0; transform: translateY(1.2rem); animation: rise .8s cubic-bezier(.2,.7,.2,1) forwards; }}
+.p-hero h1 span:nth-child(2) {{ animation-delay: .15s; }}
+.p-hero .lead {{ color: #2b2a22; font-size: 1.2rem; max-width: 30em; opacity: 0; animation: rise .8s .35s forwards; }}
+.p-hero .acts {{ display: flex; gap: 12px; flex-wrap: wrap; margin-top: 1.4em; opacity: 0; animation: rise .8s .5s forwards; }}
+.p-hero .btn {{ background: #151616; color: var(--yellow); box-shadow: none; border-color: #151616; }}
+.p-hero .btn.ghost {{ background: transparent; color: #151616; }}
+.p-phone {{ justify-self: center; width: min(330px, 80vw); background: #0d0f14; border-radius: 34px; padding: 10px; box-shadow: 0 40px 80px -30px rgba(0,0,0,.55);
+  opacity: 0; transform: translateY(3rem) rotate(2deg); animation: rise 1s .6s cubic-bezier(.2,.7,.2,1) forwards; }}
+.p-phone .scr {{ background: #151a26; border-radius: 26px; overflow: hidden; }}
+.p-phone img {{ display: block; width: 100%; }}
+@keyframes rise {{ to {{ opacity: 1; transform: none; }} }}
+@media (max-width: 860px) {{ .p-hero .wrap {{ grid-template-columns: 1fr; min-height: 0; }} }}
+
+/* ---------- Scroll-Szene */
+.stage {{ position: relative; height: 240vh; background: #10131b; color: #eef1f6; }}
+.pin {{ position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; display: grid; grid-template-rows: auto auto 1fr auto; gap: 2.5vh; padding: 8vh 0 6vh; }}
+.pin h2 {{ text-align: center; margin: 0; padding: 0 20px; font-size: clamp(1.7rem, 1rem + 2.6vw, 3rem); color: #fff; }}
+.track {{ position: relative; height: 92px; }}
+.rail {{ position: absolute; left: 0; top: 0; display: flex; gap: 8px; will-change: transform; transition: transform .25s ease-out; }}
+.bar {{ width: 118px; height: 92px; border-radius: 14px; padding: 8px 12px; display: grid; align-content: space-between; opacity: .38; transition: opacity .2s, transform .2s; }}
+.bar.i {{ background: #1f6fae; }} .bar.iv {{ background: #f6d5bd; color: #151616; }} .bar.v {{ background: #8cc6f0; color: #151616; }}
+.bar .n {{ font-size: .8rem; opacity: .75; }} .bar b {{ font-size: 2rem; line-height: 1; }}
+.bar.on {{ opacity: 1; transform: scale(1.06); box-shadow: 0 0 0 4px var(--yellow); }}
+.head {{ position: absolute; left: 50%; top: -14px; bottom: -14px; width: 4px; margin-left: -2px; background: var(--yellow); border-radius: 2px; }}
+.harps {{ align-self: center; justify-self: center; width: min(820px, 94vw); padding-top: 4.2em; }}
+.harp-photo {{ position: relative; }}
+.harp-photo img {{ width: 100%; height: auto; max-width: none; display: block; }}
+.hole {{ position: absolute; top: 25.1%; height: 51.9%; width: 5.61%; border: 4px solid transparent; border-radius: 6px; box-sizing: border-box; transition: border-color .15s; }}
+.hole .num {{ position: absolute; left: 50%; bottom: calc(148.4% + .3em); transform: translateX(-50%); font-style: normal; font-weight: 700; color: #8d95a8; font-size: clamp(.85rem, .6rem + .8vw, 1.25rem); }}
+.hole .tag {{ position: absolute; left: 50%; bottom: calc(148.4% + 1.9em); transform: translateX(-50%); font-style: normal; font-weight: 700; font-size: clamp(.7rem, .5rem + .6vw, 1rem); white-space: nowrap; }}
+.hole.lit {{ border-color: var(--yellow); }}
+.hole.lit .num {{ color: var(--yellow); }}
+.hole.lit.in .tag::before {{ content: "IN ↓"; color: #8cc6f0; }}
+.hole.lit.out .tag::before {{ content: "OUT ↑"; color: #f6d5bd; }}
+@media (max-width: 560px) {{ .hole .tag {{ display: none; }} .harps {{ padding-top: 2.4em; }} }}
+.say {{ text-align: center; padding: 0 20px; }}
+.say .big {{ font-size: clamp(1.4rem, 1rem + 1.6vw, 2.2rem); font-weight: 700; color: #fff; min-height: 1.3em; }}
+.say .big em {{ font-style: normal; color: var(--yellow); }}
+.say p {{ margin: .4em 0 0; color: #aab3c6; font-size: .95rem; }}
+.listen {{ display: inline-flex; gap: .5rem; align-items: center; margin-top: .9rem; min-height: 2.8rem; padding: 0 1.3rem; border-radius: 999px; border: 1.5px solid rgba(255,255,255,.5); background: transparent; color: #fff; font: 700 1rem var(--sans); cursor: pointer; }}
+.listen[aria-pressed="true"] {{ background: var(--yellow); color: #151616; border-color: var(--yellow); }}
+
+/* ---------- Abschnitte */
+.sec {{ max-width: 1120px; margin: 0 auto; padding: 72px 22px 8px; }}
+.sec > h2 {{ margin-bottom: 1em; }}
+/* Keine Kartenkästen: Bild + Text direkt auf dem Grund, links ausgerichtet (gegen Template-Optik) */
+.three {{ display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; }}
+.three.two {{ grid-template-columns: repeat(2, 1fr); }}
+.three figure {{ margin: 0; }}
+.three img {{ border-radius: 12px; border: 1px solid var(--rule); margin-bottom: 14px; }}
+.three b {{ display: block; font-size: 1.15rem; margin-bottom: .2em; }}
+.three a {{ font-weight: 700; }}
+@media (max-width: 860px) {{ .three, .three.two {{ grid-template-columns: 1fr; }} }}
+.facts {{ display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 32px; list-style: none; padding: 0; margin: 0; max-width: 46rem; }}
+.facts li {{ border-top: 1px solid var(--rule); padding: .7em 0; }}
+@media (max-width: 560px) {{ .facts {{ grid-template-columns: 1fr; }} }}
+.price {{ color: var(--soft); max-width: 40em; margin: 1.2em 0 0; }}
+.marquee {{ overflow: hidden; width: 100vw; margin: 0 0 0 calc(50% - 50vw); padding: 8px 0 24px; }}
+.belt {{ display: flex; gap: 16px; width: max-content; list-style: none; margin: 0; padding: 0 22px; animation: belt 80s linear infinite; }}
+.marquee:hover .belt, .marquee:focus-within .belt {{ animation-play-state: paused; }}
+@keyframes belt {{ to {{ transform: translateX(-50%); }} }}
+.belt a {{ display: grid; grid-template-rows: auto 1fr auto; gap: 8px; width: 270px; height: 100%; padding: 20px; background: var(--raised); border: 1px solid var(--rule); border-radius: 20px; color: var(--ink); text-decoration: none; transition: transform .2s, border-color .2s; }}
+.belt a:hover, .belt a:focus-visible {{ transform: translateY(-5px); border-color: #c9a800; }}
+.belt .t {{ color: var(--soft); font-size: .92rem; line-height: 1.45; }}
+.belt .go {{ justify-self: start; font-weight: 700; font-size: .92rem; text-decoration: underline; text-underline-offset: .2em; color: var(--link); }}
+
+/* ---------- Abschluss */
+.final {{ margin-top: 64px; background: var(--yellow); color: #151616; text-align: center; }}
+.final .in {{ max-width: 44rem; margin: 0 auto; padding: 80px 22px 88px; }}
+.final img.icon {{ width: 136px; height: 136px; border-radius: 32px; margin: 0 auto; box-shadow: 0 6px 0 rgba(21,22,22,.85); }}
+.final h2 {{ font-size: clamp(2.4rem, 1.4rem + 4vw, 4.2rem); line-height: 1; margin: .7em 0 .4em; color: #151616; }}
+.final p {{ font-size: 1.15rem; margin: 0 auto 1.4em; max-width: 32em; }}
+.final .big {{ display: inline-flex; align-items: center; min-height: 4rem; padding: 0 2.6rem; border-radius: 999px; background: #151616; color: var(--yellow); font-size: 1.3rem; font-weight: 700; text-decoration: none; }}
+.final .steps {{ display: flex; flex-direction: column; align-items: center; gap: 14px; }}
+.final .big.ghost {{ background: transparent; color: #151616; border: 2.5px solid #151616; min-height: 3.4rem; font-size: 1.1rem; }}
+.final .small {{ font-size: .95rem; margin-top: 1.4em; }}
+@media (max-width: 560px) {{ .final .steps {{ align-items: stretch; }} .final .big {{ justify-content: center; padding: 0 1.2rem; }} }}
+.proto-note {{ background: #151616; color: #fff; text-align: center; font-size: .85rem; padding: 6px; }}
+
+@media (prefers-reduced-motion: reduce) {{
+  .p-hero h1 span, .p-hero .lead, .p-hero .acts, .p-phone {{ animation: none; opacity: 1; transform: none; }}
+  .stage {{ height: auto; }} .pin {{ position: static; height: auto; }}
+  .rail {{ transition: none; }} .belt {{ animation: none; }} .marquee {{ overflow-x: auto; }}
+}}
+</style>
+</head>
+<body>
+<div class="proto-note">Prototype – not published</div>
+<section class="p-hero"><div class="wrap">
+  <div>
+    <h1><span>Find the chords of a song.</span><span>Play them on the harmonica.</span></h1>
+    <p class="lead">HarmoniChords is an Android app. It detects key, tempo and chords and shows which harmonica holes fit each chord while the song plays.</p>
+    <div class="acts"><a class="btn" href="#get">Test the app</a><a class="btn ghost" href="#scene">See an example</a></div>
+  </div>
+  <div class="p-phone"><div class="scr">
+    <img src="{href('/img/grid.webp')}" width="760" height="470" alt="Chord grid of the app: one box per beat, current beat in yellow">
+    <img src="{href('/img/harp-card.webp')}" width="760" height="508" alt="Harmonica chart of the app for F7">
+  </div></div>
+</div></section>
+
+<section class="stage" id="scene"><div class="pin">
+  <h2>Example: a blues in G, played on a C harmonica</h2>
+  <div class="track"><div class="rail">{bars}</div><div class="head"></div></div>
+  <div class="harps">{harp_photo()}</div>
+  <div class="say"><div class="big" aria-live="polite"></div>
+    <p>Scroll to move through the 12 bars. The holes marked in yellow sound the current chord – this is how the app shows them.</p>
+    <button class="listen" type="button" aria-pressed="false">▶ Play with sound</button></div>
+</div></section>
+
+<section class="sec">
+  <h2>From audio file to chord grid in three steps</h2>
+  <div class="three">
+    <figure><img src="{href('/img/grid.webp')}" width="760" height="470" alt="Chord grid" loading="lazy"><b>1. Open a song</b>Choose an audio file (MP3, WAV, FLAC, M4A, OGG) or record with the microphone.</figure>
+    <figure><img src="{href('/img/grid-numbers.webp')}" width="760" height="470" alt="Chord grid with numbers" loading="lazy"><b>2. Wait about a minute</b>The app detects key, tempo, time signature and chords. Everything runs on your phone.</figure>
+    <figure><img src="{href('/img/harp-card.webp')}" width="760" height="508" alt="Harmonica chart" loading="lazy"><b>3. Play along</b>The grid follows the song. Below it you see the holes for the current chord.</figure>
+  </div>
+</section>
+
+<section class="sec">
+  <h2>Also for guitar and piano</h2>
+  <p class="price" style="margin:0 0 1.4em">In the app you choose your instrument: harmonica, guitar or piano. The chord grid stays the same; the chart below it changes.</p>
+  <div class="three two">
+    <figure><img src="{href('/img/guitar-card.webp')}" width="760" height="394" alt="Guitar chord diagrams" loading="lazy"><b>Guitar</b>Chord diagrams with fingering, capo and alternate tunings. <a href="{href('/guitar/')}">More</a></figure>
+    <figure><img src="{href('/img/piano-card.webp')}" width="760" height="394" alt="Keyboard diagrams" loading="lazy"><b>Piano</b>A keyboard diagram for every chord. <a href="{href('/piano/')}">More</a></figure>
+  </div>
+</section>
+
+<section class="sec">
+  <h2>Details and price</h2>
+  <ul class="facts"><li>For Android phones</li><li>Analysis runs on the phone, no internet needed</li><li>No account, no ads</li><li>Move a song up or down by up to 12 semitones</li><li>Play slower or faster: 50 to 150 %</li><li>Loop single bars for practice</li><li>App in 21 languages</li><li>Long-press a chord to correct it</li></ul>
+  <p class="price">The test version is free. Later there will be a free version and an optional one-time purchase. No subscription.</p>
+</section>
+
+<section class="sec">
+  <h2>Guides</h2>
+  <div class="marquee"><ul class="belt">{guides}{guides.replace('<li>', '<li aria-hidden="true">').replace('<a ', '<a tabindex="-1" ')}</ul></div>
+</section>
+
+<section class="final" id="get"><div class="in">
+  <img class="icon" src="{href('/img/icon-512.png')}" width="136" height="136" alt="">
+  <h2>Test HarmoniChords</h2>
+  <p>The app is in a closed test on Google Play. Testing is free. You need an Android phone and a Google account. Two steps, in this order:</p>
+  <div class="steps">
+    <a class="big" href="{B.F.GROUP_URL}" target="_blank" rel="noopener">1. Join the tester group</a>
+    <a class="big ghost" href="{B.F.TEST_URL}" target="_blank" rel="noopener">2. Open the test page on Google Play</a>
+  </div>
+  <p class="small">Joining the group unlocks the test. On the test page, tap <b>Become a tester</b>, then install the app from Google Play.</p>
+</div></section>
+<footer><div class="wrap"><div><p>HarmoniChords by Nice Developments · <a href="{href('/privacy/')}">Privacy policy</a></p></div></div></footer>
+
+<script>
+(function () {{
+  var SONG = {json.dumps(SONG)}, WAY = {json.dumps(WAY)}, HOLES = {json.dumps(HOLES)}, IO = {json.dumps(IN_OUT)};
+  var stage = document.querySelector(".stage"), rail = document.querySelector(".rail"), track = document.querySelector(".track");
+  var bars = rail.querySelectorAll(".bar"), holes = document.querySelectorAll(".hole"), say = document.querySelector(".say .big");
+  var btn = document.querySelector(".listen"), reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var last = -1, playing = false, ctx = null, t0 = 0, BEAT = 60 / 96;
+
+  function show(pos) {{
+    var n = SONG.length; pos = Math.max(0, Math.min(n - 0.001, pos));
+    var i = Math.floor(pos), f = pos - i, b = bars[i];
+    var x = b.offsetLeft + f * b.offsetWidth;
+    rail.style.transform = "translateX(" + (track.clientWidth / 2 - x) + "px)";
+    if (i === last) return; last = i;
+    for (var k = 0; k < bars.length; k++) bars[k].classList.toggle("on", k === i);
+    var ch = SONG[i];
+    for (var h = 0; h < holes.length; h++) {{
+      var on = HOLES[ch].indexOf(+holes[h].dataset.h) >= 0;
+      holes[h].classList.toggle("lit", on); holes[h].classList.toggle("in", on && IO[ch] === "in"); holes[h].classList.toggle("out", on && IO[ch] === "out");
+    }}
+    say.innerHTML = "Bar " + (i + 1) + ": <em>" + ch + "</em> – " + WAY[ch];
+  }}
+  function onScroll() {{
+    if (playing || reduce) return;
+    var r = stage.getBoundingClientRect(), h = stage.offsetHeight - innerHeight;
+    show(Math.min(1, Math.max(0, -r.top / h)) * SONG.length);
+  }}
+
+  // Schlichter Blues per WebAudio: Bass 1-3-5-6 je Schlag, Akkordanschlag auf 2 und 4. Leise.
+  var ROOT = {{ G: 43, C: 48, D: 50 }};
+  function hz(m) {{ return 440 * Math.pow(2, (m - 69) / 12); }}
+  function note(m, t, len, type, gain) {{
+    var o = ctx.createOscillator(), g = ctx.createGain();
+    o.type = type; o.frequency.value = hz(m);
+    g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(gain, t + 0.01); g.gain.exponentialRampToValueAtTime(0.0001, t + len);
+    o.connect(g); g.connect(ctx.destination); o.start(t); o.stop(t + len + 0.05);
+  }}
+  function schedule() {{
+    var bass = [0, 4, 7, 9];
+    SONG.forEach(function (ch, bar) {{
+      var r = ROOT[ch];
+      for (var k = 0; k < 4; k++) {{
+        var t = t0 + (bar * 4 + k) * BEAT;
+        note(r + bass[k], t, BEAT * 0.9, "triangle", 0.22);
+        if (k % 2 === 1) [12, 16, 19, 22].forEach(function (iv) {{ note(r + iv, t, 0.22, "sawtooth", 0.025); }});
+      }}
+    }});
+  }}
+  function tick() {{
+    if (!playing) return;
+    var p = (ctx.currentTime - t0) / (BEAT * 4);
+    if (p >= SONG.length) {{ stop(); return; }}
+    show(Math.max(0, p)); requestAnimationFrame(tick);
+  }}
+  function stop() {{ playing = false; btn.setAttribute("aria-pressed", "false"); btn.textContent = "▶ Play with sound"; if (ctx) {{ ctx.close(); ctx = null; }} last = -1; onScroll(); }}
+  btn.addEventListener("click", function () {{
+    if (playing) {{ stop(); return; }}
+    ctx = new (window.AudioContext || window.webkitAudioContext)();
+    t0 = ctx.currentTime + 0.15; schedule(); playing = true; last = -1;
+    btn.setAttribute("aria-pressed", "true"); btn.textContent = "❚❚ Stop";
+    requestAnimationFrame(tick);
+  }});
+  addEventListener("scroll", onScroll, {{ passive: true }});
+  addEventListener("resize", function () {{ last = -1; onScroll(); }});
+  if (reduce) show(0); else onScroll();
+}})();
+</script>
+</body>
+</html>
+"""
+out = ROOT / "_proto" / "index.html"
+out.parent.mkdir(exist_ok=True)
+out.write_text(page, encoding="utf-8", newline="\n")
+print("ok", out)
