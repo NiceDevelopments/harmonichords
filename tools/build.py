@@ -396,7 +396,158 @@ def section(code, s, idx):
     return f'<section class="block{alt}"><div class="wrap">{body}</div></section>\n'
 
 
+# ---------------------------------------------------------------- Startseite mit Scroll-Szene (seit 29.11.2026)
+# Szene: echte Aufnahme „OctoBlues“ (Kevin MacLeod, incompetech.com, CC BY 4.0), Ausschnitt 7,50–56,1 s = 1. Chorus,
+# audio/octoblues-12bar.mp3. Akkorde je Takt = Ergebnis von HarmoniChords (chordgrid analyze --app, 29.11.2026):
+# A-Dur, Takt = 4,0 s. Die App erkennt den Shuffle als 3/4 – die Takte sind aus den Akkordwechseln abgeleitet.
+# D-Mundharmonika (2. Position): A = Ziehen 1–4 (E A C# E), D = Blasen 4–6 (D F# A), E = Ziehen 4 + 6 (E, B).
+SCENE = {
+    "song": ["A", "D", "A", "A", "D", "D", "A", "A", "E", "D", "A", "A"],
+    "label": ["A7", "D7", "A", "A", "D", "D7", "A", "A", "E7", "D7", "A", "A"],
+    "holes": {"A": [1, 2, 3, 4], "D": [4, 5, 6], "E": [4, 6]},
+    "io": {"A": "in", "D": "out", "E": "in"},
+    "tones": {"A": "A · C# · E", "D": "D · F# · A", "E": "E · G# · B"},
+    "barS": 4.0, "lead": 0.05,
+}
+SCENE_DEG = {"A": "i", "D": "iv", "E": "v"}
+HARP_BLOW = ["D", "F#", "A", "D", "F#", "A", "D", "F#", "A", "D"]       # D-Mundharmonika, Richter
+HARP_DRAW = ["E", "A", "C#", "E", "G", "B", "C#", "E", "G", "B"]
+# Echtes Foto (Harmonica Cheatsheet, Grafiken/Harmonika.png, 1408 x 243): Loch k beginnt bei 10,51 + (k-1)*8,1675 %
+# der Bildbreite, Breite 5,61 %; Lochhöhe 25,1–77,0 %.
+APP_STRINGS = pathlib.Path("D:/Claude/ChordGrid/tools/translations")
+
+
+def app_text(code, key):
+    """Echte App-Texte (Startbildschirm) aus den Übersetzungen der App; Rückfall Englisch.
+    Deutsch ist die Grundsprache der App und steht nicht als JSON, sondern in Strings.resx."""
+    if code == "de":
+        resx = APP_STRINGS.parent.parent / "src" / "ChordGrid.Application" / "Localization" / "Strings.resx"
+        m = re.search(r'<data name="' + re.escape(key) + r'"[^>]*>\s*<value>(.*?)</value>', resx.read_text(encoding="utf-8"), re.S)
+        if m:
+            return html.unescape(m.group(1))
+    for c in (code, "en"):
+        f = APP_STRINGS / f"{c}.json"
+        if f.exists():
+            d = json.loads(f.read_text(encoding="utf-8"))
+            if d.get(key):
+                return d[key]
+    return ""
+
+
+def mock_start(code):
+    h = C[code]["home2"]
+    rec, opn = app_text(code, "Phone.Home.Record"), app_text(code, "Phone.Home.Open")
+    return f"""<div class="mock-start" role="img" aria-label="{e(h['mock_aria'])}">
+<div class="ms-top"><img src="{href('/img/icon-64.png')}" width="30" height="30" alt=""><b>HarmoniChords</b></div>
+<div class="ms-tiles"><div class="ms-tile"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 14a3 3 0 0 0 3-3V5a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.92V21h2v-3.08A7 7 0 0 0 19 11h-2z"/></svg>{e(rec)}</div>
+<div class="ms-tile"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-8l-2-2z"/></svg>{e(opn)}</div></div>
+<p>{e(app_text(code, 'Phone.Home.Empty.Offline'))}</p></div>"""
+
+
+def scene(code):
+    h = C[code]["home2"]
+    left = lambda k: f"{10.51 + (k - 1) * 8.1675 + 2.805:.3f}%"
+    blow = "".join(f'<span class="nt" data-h="{k}" style="left:{left(k)}">{n}</span>' for k, n in enumerate(HARP_BLOW, 1))
+    draw = "".join(f'<span class="nt" data-h="{k}" style="left:{left(k)}">{n}</span>' for k, n in enumerate(HARP_DRAW, 1))
+    holes = "".join(f'<span class="hole" data-h="{k}" style="left:{10.51 + (k - 1) * 8.1675:.3f}%"><i class="num">{k}</i></span>'
+                    for k in range(1, 11))
+    bars = "".join(f'<div class="bar {SCENE_DEG[c]}"><span class="n">{i + 1}</span><b>{SCENE["label"][i][0]}'
+                   f'{"<sup>7</sup>" if SCENE["label"][i].endswith("7") else ""}</b></div>' for i, c in enumerate(SCENE["song"]))
+    data = dict(SCENE, way=h["way"], bar=h["bar"], play=h["play"], stop=h["stop"], audio=href("/audio/octoblues-12bar.mp3"))
+    return f"""<section class="stage" id="scene"><div class="pin">
+<h2>{e(h['scene_h2'])}</h2>
+<div class="track"><div class="rail">{bars}</div><div class="head"></div></div>
+<div class="harps"><div class="hp">
+<div class="lab out">{e(h['out'])}<small>{e(h['blow'])}</small></div><div class="row blow">{blow}</div>
+<div class="lab hl">{e(h['hole'])}</div><div class="harp-photo"><img src="{href('/img/harmonica-photo.webp')}" width="1408" height="243" alt="{e(h['harp_alt'])}">{holes}</div>
+<div class="lab in">{e(h['in'])}<small>{e(h['draw'])}</small></div><div class="row draw">{draw}</div>
+</div><p class="tones">{e(h['tones'])} <b></b></p></div>
+<div class="say"><div class="big" aria-live="polite"></div>
+<p>{e(h['scene_hint'])}</p>
+<button class="listen" type="button" aria-pressed="false">▶ {e(h['play'])}</button>
+<p class="credit">{inline(code, h['credit'])}</p></div>
+</div></section>
+<script type="application/json" id="scene-data">{json.dumps(data, ensure_ascii=False)}</script>
+"""
+
+
+def home_v2(code):
+    p = C[code]["pages"]["home"]
+    h = C[code]["home2"]
+    u = C[code]["ui"]
+    path = page_path(code, "home")
+    alts = {c: page_path(c, "home") for c in LOCALES}
+    faq = next((s for s in p["sections"] if s["type"] == "faq"), None)
+    data = [{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "HarmoniChords",
+             "operatingSystem": "Android", "applicationCategory": "MultimediaApplication", "description": p["desc"],
+             "url": abs_url(path), "inLanguage": code, "image": abs_url("/img/icon-512.png"),
+             "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"},
+             "publisher": {"@type": "Organization", "name": "Nice Developments"}}]
+    if faq:
+        data.append({"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
+            {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": re.sub(r"\[([^\]]+)\]\([^)]+\)", r"\1", a).replace("**", "")}}
+            for q, a in faq["items"]]})
+    extra = "".join(ld(d) for d in data) + f'<link rel="stylesheet" href="{href("/css/home.css")}">\n'
+    out = head(code, path, p["title"], p["desc"], alts, extra) + topbar(code, "home", alts)
+    side = "".join(f'<span style="top:{t}"{c}>{e(x)}</span>' for t, c, x in zip(
+        ("18%", "35%", "46.5%", "57.5%", "79%"), ("", ' class="h"', "", ' class="i"', ' class="i"'), h["side"]))
+    h1 = "".join(f"<span>{e(x)}</span>" for x in h["h1_lines"])
+    out += f"""<section class="p-hero"><div class="wrap">
+<div><h1>{h1}</h1><p class="lead">{inline(code, p['lead'])}</p>
+<div class="acts"><a class="btn" href="#get">{e(u['cta'])}</a><a class="btn ghost" href="#scene">{e(h['see_example'])}</a></div></div>
+<div class="p-phone"><div class="scr">
+<img src="{href('/img/grid.webp')}" width="760" height="470" alt="{e(h['phone_grid_alt'])}">
+<div class="cardwrap"><div class="side" aria-hidden="true">{side}</div>
+<img src="{href('/img/harp-card.webp')}" width="760" height="508" alt="{e(h['phone_card_alt'])}"></div>
+</div></div>
+</div></section>
+"""
+    out += scene(code)
+    st = h["steps"]
+    out += f"""<section class="sec"><h2>{e(h['steps_h2'])}</h2><div class="three">
+<figure>{mock_start(code)}<b>{e(st[0][0])}</b>{inline(code, st[0][1])}</figure>
+<figure><img src="{href('/img/grid-numbers.webp')}" width="760" height="470" alt="{e(h['img_grid_alt'])}" loading="lazy"><b>{e(st[1][0])}</b>{inline(code, st[1][1])}</figure>
+<figure><img src="{href('/img/harp-card.webp')}" width="760" height="508" alt="{e(h['img_harp_alt'])}" loading="lazy"><b>{e(st[2][0])}</b>{inline(code, st[2][1])}</figure>
+</div></section>
+<section class="sec"><h2>{e(h['inst_h2'])}</h2><p class="price" style="margin:0 0 1.4em">{inline(code, h['inst_intro'])}</p><div class="three two">
+<figure><img src="{href('/img/guitar-card.webp')}" width="760" height="394" alt="{e(h['guitar'][2])}" loading="lazy"><b>{e(h['guitar'][0])}</b>{inline(code, h['guitar'][1])} <a href="{href(page_path(code, 'guitar'))}">{e(u['more'])}</a></figure>
+<figure><img src="{href('/img/piano-card.webp')}" width="760" height="394" alt="{e(h['piano'][2])}" loading="lazy"><b>{e(h['piano'][0])}</b>{inline(code, h['piano'][1])} <a href="{href(page_path(code, 'piano'))}">{e(u['more'])}</a></figure>
+</div></section>
+<section class="sec"><h2>{e(h['facts_h2'])}</h2><ul class="facts">{''.join(f'<li>{inline(code, x)}</li>' for x in h['facts'])}</ul>
+<p class="price">{inline(code, h['price'])}</p></section>
+"""
+    if faq:
+        out += section(code, faq, 0)
+    lc = code if has_guides(code) else "en"
+    belt = "".join(
+        f'<li><a href="{href(guide_path(lc, g))}"{"" if lc == code else " hreflang=\"en\""}>{guide_img(g)}<strong>{e(G[g][lc]["nav"])}</strong>'
+        f'<span class="t">{e(G[g][lc]["desc"])}</span><span class="go">{e(h["read"])}</span></a></li>'
+        for g in GUIDE_ORDER if lc in G[g])
+    dup = belt.replace("<li>", '<li aria-hidden="true">').replace("<a ", '<a tabindex="-1" ')
+    out += f"""<section class="sec"><h2>{e(h['guides_h2'])}</h2><div class="marquee"><ul class="belt">{belt}{dup}</ul></div></section>
+"""
+    out += sister(code)
+    if F.RELEASED:
+        r = u["released"]
+        out += f"""<section class="final" id="get"><div class="in">
+<img class="icon" src="{href('/img/icon-512.png')}" width="136" height="136" alt="">
+<h2>{e(r['h2'])}</h2><p>{inline(code, r['text'])}</p>
+<div class="steps"><a class="big" href="{cta_url(code)}">{e(r['button'])}</a></div><p class="small">{e(r['note'])}</p></div></section>
+"""
+    else:
+        out += f"""<section class="final" id="get"><div class="in">
+<img class="icon" src="{href('/img/icon-512.png')}" width="136" height="136" alt="">
+<h2>{e(h['final_h2'])}</h2><p>{inline(code, h['final_text'])}</p>
+<div class="steps"><a class="big" href="{F.GROUP_URL}" target="_blank" rel="noopener">{e(h['final_btn1'])}</a>
+<a class="big ghost" href="{F.TEST_URL}" target="_blank" rel="noopener">{e(h['final_btn2'])}</a></div>
+<p class="small">{inline(code, h['final_small'])}</p></div></section>
+"""
+    return out + footer(code).replace("</body>", f'<script src="{href("/js/scene.js")}" defer></script>\n</body>')
+
+
 def landing(code, page):
+    if page == "home" and "home2" in C[code]:
+        return home_v2(code)
     p = C[code]["pages"][page]
     path = page_path(code, page)
     alts = {c: page_path(c, page) for c in LOCALES if page in C[c]["pages"]}

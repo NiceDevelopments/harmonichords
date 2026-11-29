@@ -22,7 +22,9 @@ Die erzeugten `index.html` nie direkt ändern. Texte:
 | `tools/facts.py` | **Fahrplan-Schalter `RELEASED`**, Links (Google Group, Test-Link, Play, Harmonica Cheatsheet), Fakten |
 | `tools/content_<sprache>.py` | Startseiten Mundharmonika / Gitarre / Klavier, Oberflächentexte, Beta-Kasten |
 | `tools/guides/<id>.py` | eine Anleitung, alle Sprachen darin; Format und Regeln: `tools/guides/_SCHEMA.md` |
-| `js/demo.js` | Live-Demo (12-Takt-Blues in G auf C-Harp) und Kapo-Rechner |
+| `js/scene.js`, `css/home.css` | Startseite mit Scroll-Szene (seit 29.11.2026): echte Aufnahme „OctoBlues“ (Kevin MacLeod, CC BY 4.0, `audio/`), Akkorde aus der HarmoniChords-Analyse, Löcher auf dem echten Mundharmonika-Foto. Texte: Block `C["home2"]` je Sprache; Aufbau `home_v2()` in `tools/build.py`. Startbildschirm-Texte kommen aus den App-Übersetzungen (`D:\Claude\ChordGrid\tools\translations`) |
+| `js/demo.js` | Kapo-Rechner (und die alte Live-Demo, nicht mehr eingebunden) |
+| `img/guides/` | Kartenbilder der Anleitungen, lokal erzeugt (`tools/gen_guide_images*.sh`), geprüft, übernommen mit `tools/place_guide_images.py` |
 | `css/site.css` | einziges Stylesheet; Schrift TeX Gyre Heros (GUST Font License) wie in der App |
 
 Bilder in `img/` sind echte Emulator-Aufnahmen der App (deutsche Oberfläche). Für fremdsprachige Seiten werden nur
