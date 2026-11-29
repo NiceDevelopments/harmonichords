@@ -397,7 +397,7 @@ def section(code, s, idx):
 
 
 # ---------------------------------------------------------------- Startseite mit Scroll-Szene (seit 29.11.2026)
-# Szene: echte Aufnahme „OctoBlues“ (Kevin MacLeod, incompetech.com, CC BY 4.0), Ausschnitt 7,50–56,1 s = 1. Chorus,
+# Szene: echte Aufnahme „OctoBlues“ (Kevin MacLeod, incompetech.com, CC BY 4.0), Ausschnitt 7,50–59,5 s = 1. Chorus bis zur nächsten Eins (Schlussakkord A, 4 s weich ausgeblendet, esin),
 # audio/octoblues-12bar.mp3. Akkorde je Takt = Ergebnis von HarmoniChords (chordgrid analyze --app, 29.11.2026):
 # A-Dur, Takt = 4,0 s. Die App erkennt den Shuffle als 3/4 – die Takte sind aus den Akkordwechseln abgeleitet.
 # D-Mundharmonika (2. Position): A = Ziehen 1–4 (E A C# E), D = Blasen 4–6 (D F# A), E = Ziehen 4 + 6 (E, B).
