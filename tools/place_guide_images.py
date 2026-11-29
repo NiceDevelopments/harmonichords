@@ -13,11 +13,11 @@ OUT = ROOT / "img" / "guides"
 OUT.mkdir(parents=True, exist_ok=True)
 
 # id: (Quelldatei, Zuschnitt)
+# capo_chart und harmonica_guitar_key_chart: KEINE erzeugten Bilder (Saiten-/Mechanikzahl falsch, Inhaber 29.11.2026).
+# Stattdessen echte Griffbilder der App bzw. das echte Mundharmonika-Foto (img/guides/ direkt erzeugt, nicht überschreiben).
 CHOSEN = {
     "play_harmonica_along": ("play_harmonica_along_hd.png", (0.12, 0.0, 1.0, 0.88)),   # Schriftzug am Verstärker links weg
-    "harmonica_guitar_key_chart": ("harmonica_guitar_key_chart_hd.png", (0, 0, 1, 1)),
     "find_chords_of_a_song": ("find_chords_of_a_song_hd.png", (0.05, 0.05, 1, 1)),
-    "capo_chart": ("capo_chart_b-1_hd.png", (0, 0, 1, 1)),                         # 2. Runde: Kapo gerade quer
     "find_key_of_a_song": ("find_key_of_a_song_b-1_hd.png", (0, 0, 1, 1)),         # Plattenspieler statt Klaviatur
     "harmonica_and_guitar": ("harmonica_and_guitar_b-2_hd.png", (0, 0, 1, 1)),     # Mundharmonika von oben, Löcher verdeckt
     "nashville_number_system": ("nashville_number_system_b-1_hd.png", (0, 0, 1, 1)),   # 3. Runde: Studio ohne Tasten
