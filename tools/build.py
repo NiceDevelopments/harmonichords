@@ -62,7 +62,7 @@ def guide_img(gid, alt=""):
     f = ROOT / "img" / "guides" / f"{gid}.webp"
     if not f.exists():
         return ""
-    return (f'<img class="gimg" src="{href("/img/guides/" + gid + ".webp")}" width="600" height="400" '
+    return (f'<img class="gimg" src="{href("/img/guides/" + gid + ".webp")}" width="900" height="600" '
             f'alt="{e(alt)}" loading="lazy" decoding="async">')
 
 
