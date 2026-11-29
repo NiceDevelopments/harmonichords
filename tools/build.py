@@ -30,6 +30,9 @@ SITE = "https://nicedevelopments.github.io"
 BASE = "/harmonichords"
 ORDER = ["en", "de", "es", "pt", "fr", "it", "ja"]
 LOCALES = [c for c in ORDER if (ROOT / "tools" / f"content_{c}.py").exists()]
+import os  # noqa: E402
+if os.environ.get("HC_LOCALES"):   # nur zum Ansehen: z. B. HC_LOCALES=en,de (keine Sitemap-Wahrheit!)
+    LOCALES = [c for c in LOCALES if c in os.environ["HC_LOCALES"].split(",")]
 PLAY_HL = {"en": "en", "de": "de", "es": "es", "pt": "pt-BR", "fr": "fr", "it": "it", "ja": "ja"}
 OG_LOCALE = {"en": "en_US", "de": "de_DE", "es": "es_ES", "pt": "pt_BR", "fr": "fr_FR", "it": "it_IT", "ja": "ja_JP"}
 GUIDES_DIR = {"en": "guides", "de": "anleitungen", "es": "guias", "pt": "guias", "fr": "guides", "it": "guide", "ja": "guides"}
@@ -294,18 +297,33 @@ def beta(code):
         second = (f'<a class="btn ghost step-btn" href="{F.TEST_URL}" target="_blank" rel="noopener">'
                   f'<span class="n">2</span>{e(lbl)}</a>')
     return f"""<section class="block" id="get"><div class="wrap"><div class="beta">
-<div><p class="kicker">{e(b['kicker'])}</p><h2>{e(b['h2'])}</h2><p>{inline(code, b['text'])}</p><ol>{steps}</ol></div>
+<div>{('<p class="kicker">' + e(b['kicker']) + '</p>') if b.get('kicker') else ''}<h2>{e(b['h2'])}</h2><p>{inline(code, b['text'])}</p><ol>{steps}</ol></div>
 <div class="beta-actions"><a class="btn step-btn" href="{F.GROUP_URL}" target="_blank" rel="noopener"><span class="n">1</span>{e(b['button'])}</a>{second}<p class="cta-note" style="color:#3b3410">{inline(code, b['note'])}</p></div>
 </div></div></section>"""
 
 
-def sister(code):
-    s = C[code]["ui"]["sister"]
-    return f"""<section class="block"><div class="wrap"><div class="card sister">
-<img src="{href('/img/cheatsheet-icon.png')}" width="72" height="72" alt="" loading="lazy">
-<div><p class="kicker">{e(s['kicker'])}</p><h3>{e(s['h3'])}</h3><p>{inline(code, s['text'])}</p></div>
-<div><a class="btn ghost" href="{cheatsheet(code)}" rel="noopener">{e(s['button'])}</a></div>
-</div></div></section>"""
+def app_link(code, app):
+    if app == "cheatsheet":
+        return cheatsheet(code)
+    if app == "notescan":
+        return f"{F.NOTESCAN_PLAY}&hl={PLAY_HL[code]}" if F.NOTESCAN_RELEASED else F.NOTESCAN_TEST
+    raise ValueError(app)
+
+
+def sister(code, first=None):
+    """Kasten „Weitere Apps von Nice Developments“: Harmonica Cheatsheet und NoteScan (Reihenfolge je Seite)."""
+    m = C[code]["ui"]["more_apps"]
+    order = ["cheatsheet", "notescan"]
+    if first in order:
+        order.remove(first)
+        order.insert(0, first)
+    icons = {"cheatsheet": "/img/cheatsheet-icon.png", "notescan": "/img/notescan-icon.png"}
+    cards = "".join(
+        f"""<div class="card sister"><img src="{href(icons[a])}" width="72" height="72" alt="" loading="lazy">
+<div><h3>{e(m[a]['name'])}</h3><p>{inline(code, m[a]['text'])}</p></div>
+<div><a class="btn ghost" href="{app_link(code, a)}" rel="noopener">{e(m[a]['button'])}</a></div></div>"""
+        for a in order)
+    return f"""<section class="block"><div class="wrap"><h2>{e(m['h2'])}</h2><div class="apps">{cards}</div></div></section>"""
 
 
 def section(code, s, idx):
@@ -363,7 +381,7 @@ def section(code, s, idx):
     elif t == "beta":
         return beta(code)
     elif t == "sister":
-        return sister(code)
+        return sister(code, s.get("first"))
     else:
         raise ValueError(t)
     return f'<section class="block{alt}"><div class="wrap">{body}</div></section>\n'
@@ -393,7 +411,7 @@ def landing(code, page):
     out = head(code, path, p["title"], p["desc"], alts, extra) + topbar(code, page, alts)
     cap = f'<p class="demo-caption">{e(u["demo"]["caption"])}</p>' if p.get("hero") == "demo" else ""
     out += f"""<section class="hero"><div class="wrap">
-<div><span class="eyebrow">{e(p['eyebrow'])}</span><h1>{inline(code, p['h1'])}</h1><p class="lead">{inline(code, p['lead'])}</p>
+<div>{('<span class="eyebrow">' + e(p['eyebrow']) + '</span>') if p.get('eyebrow') else ''}<h1>{inline(code, p['h1'])}</h1><p class="lead">{inline(code, p['lead'])}</p>
 <div class="actions"><a class="btn" href="#get">{e(u['cta'])}</a><a class="btn ghost" href="#how">{e(u['how'])}</a></div>
 <ul class="badges">{badges}</ul></div>
 <div>{hero_media}{cap}</div>
@@ -401,9 +419,7 @@ def landing(code, page):
 """
     # Reihenfolge am Ende: Einwaende (FAQ) direkt VOR dem Beta-Kasten beantworten; Anleitungen (SEO) und der
     # Querverweis auf die Schwester-App erst danach, damit nichts zwischen Abschluss-Argument und Knopf ablenkt.
-    tail_order = {"faq": 0, "beta": 1, "guides": 2, "sister": 3}
-    secs = [s for s in p["sections"] if s["type"] not in tail_order]
-    secs += sorted((s for s in p["sections"] if s["type"] in tail_order), key=lambda s: tail_order[s["type"]])
+    secs = p["sections"]   # Reihenfolge wie in content_<sprache>.py
     for i, s in enumerate(secs):
         if i == 1:
             out += '<span id="how"></span>'

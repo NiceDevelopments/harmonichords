@@ -22,6 +22,12 @@ PLAY_URL = f"https://play.google.com/store/apps/details?id={PLAY_ID}"
 GROUP_URL = "https://groups.google.com/g/nicedevelopments"
 TEST_URL = f"https://play.google.com/apps/testing/{PLAY_ID}"
 
+# NoteScan (Noten fotografieren und anhoeren, Paket com.nicedevelopments.vomblatt). Stand 29.11.2026 im geschlossenen
+# Test, gleiche Testergruppe wie HarmoniChords. Sobald NoteScan oeffentlich ist: NOTESCAN_RELEASED = True.
+NOTESCAN_RELEASED = False
+NOTESCAN_PLAY = "https://play.google.com/store/apps/details?id=com.nicedevelopments.vomblatt"
+NOTESCAN_TEST = "https://play.google.com/apps/testing/com.nicedevelopments.vomblatt"
+
 CHEATSHEET_SITE = "https://harmonica-cheatsheet.netlify.app"
 CHEATSHEET_PLAY = "https://play.google.com/store/apps/details?id=com.nicedevelopments.cheatsheet"
 # Sprachpfade der Cheatsheet-Website (dort vorhanden: en an der Wurzel, de/es/fr/id/it/pt/ru)

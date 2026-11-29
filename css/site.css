@@ -250,3 +250,4 @@ footer h4 { color: var(--ink); margin: 0 0 .6em; font-size: .95rem; }
 .lang .lcode { display: none; }
 @media (max-width: 760px) { .lang .lcode { display: inline; } }
 @media (max-width: 460px) { .top .btn-small { display: none; } }
+.apps { display: grid; gap: 16px; }
