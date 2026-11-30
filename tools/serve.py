@@ -17,5 +17,6 @@ class H(http.server.SimpleHTTPRequestHandler):
         super().end_headers()
 
 
-port = int(sys.argv[1]) if len(sys.argv) > 1 else 8765
+import os
+port = int(os.environ.get("PORT") or (sys.argv[1] if len(sys.argv) > 1 else 8765))
 http.server.ThreadingHTTPServer(("127.0.0.1", port), functools.partial(H, directory=str(ROOT))).serve_forever()

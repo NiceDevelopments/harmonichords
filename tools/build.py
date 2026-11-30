@@ -193,6 +193,8 @@ def head(code, path, title, desc, alts, extra="", og_type="website", og_image="/
 <meta property="og:description" content="{e(desc)}">
 <meta property="og:url" content="{canon}">
 <meta property="og:image" content="{abs_url(og_image)}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
 <meta property="og:locale" content="{OG_LOCALE[code]}">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#FAD204">
@@ -252,6 +254,7 @@ def footer(code):
 <li><a href="{cta_nav(code)}">{e(u["cta_short"])}</a></li></ul></div>
 </div></footer>
 <script src="{href('/js/demo.js')}" defer></script>
+<script src="{href('/js/share.js')}" defer></script>
 </body>
 </html>
 """
@@ -627,6 +630,21 @@ def block(code, b):
     raise ValueError(k)
 
 
+# Teilen-Knopf (Vorgabe D:/Claude/App-Marketing/teilen-knopf-vorgabe.md, 29.11.2026): Web Share API, sonst Link
+# kopieren; ohne JavaScript unsichtbar (hidden, js/share.js zeigt ihn); keine Logos, keine Fremd-Skripte, kanonische URL.
+SHARE = {
+    "en": ("Share", "Link copied"), "de": ("Teilen", "Link kopiert"), "es": ("Compartir", "Enlace copiado"),
+    "pt": ("Compartilhar", "Link copiado"), "fr": ("Partager", "Lien copié"), "it": ("Condividi", "Link copiato"),
+    "ja": ("共有", "リンクをコピーしました"),
+}
+
+
+def share_button(code, url, title):
+    label, done = SHARE.get(code, SHARE["en"])
+    return (f'<p class="share"><button type="button" class="btn ghost btn-small share-btn" hidden data-url="{e(url)}" '
+            f'data-title="{e(title)}" data-done="{e(done)}">↗ {e(label)}</button> <span class="share-msg" aria-live="polite"></span></p>')
+
+
 def guide_page(code, gid):
     g = G[gid][code]
     path = guide_path(code, gid)
@@ -646,7 +664,8 @@ def guide_page(code, gid):
         data.append({"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
             {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": re.sub(r"\[([^\]]+)\]\([^)]+\)", r"\1", a).replace("**", "")}}
             for q, a in faq_items]})
-    out = head(code, path, g["title"], g["desc"], alts, "".join(ld(d) for d in data), og_type="article")
+    og = f"/img/og/{gid}.jpg" if (ROOT / "img" / "og" / f"{gid}.jpg").exists() else "/img/og.png"
+    out = head(code, path, g["title"], g["desc"], alts, "".join(ld(d) for d in data), og_type="article", og_image=og)
     out += topbar(code, "guides", alts)
     body = "".join(block(code, b) for b in g["body"])
     related = [r for r in G[gid].get("related", []) if r in G and code in G[r]]
@@ -660,6 +679,7 @@ def guide_page(code, gid):
 <h1>{inline(code, g['h1'])}</h1><p class="lead">{inline(code, g['lead'])}</p>
 <p class="updated">{e(u['updated'])} {e(g.get('updated_text', u['updated_date']))}</p>
 {body}
+{share_button(code, abs_url(path), g["title"])}
 {rel}
 </div></article>
 """
