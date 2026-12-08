@@ -80,7 +80,7 @@ PRIVACY = {
 }
 
 PRICE_FAQ = ("Quanto costa?",
-             "HarmoniChords è gratuita. Niente pubblicità, nessun abbonamento. In seguito è previsto un acquisto unico facoltativo; la versione gratuita resta.")
+             "HarmoniChords è gratuita. Niente pubblicità, nessun abbonamento.")
 
 C = {
     "lang_name": "Italiano",
@@ -281,7 +281,7 @@ C["home2"] = {
     "facts": ["Per telefoni Android", "L’analisi avviene sul telefono, senza Internet", "Nessun account, nessuna pubblicità",
               "Alza o abbassa una canzone fino a 12 semitoni", "Riproduci più lento o più veloce: dal {tempo_min} al {tempo_max} %",
               "Ripeti singole battute per esercitarti", "App in {app_languages} lingue", "Tieni premuto un accordo per correggerlo"],
-    "price": "HarmoniChords è gratuita. Niente pubblicità, nessun abbonamento. In seguito è previsto un acquisto unico facoltativo; la versione gratuita resta.",
+    "price": "HarmoniChords è gratuita. Niente pubblicità, nessun abbonamento.",
     "guides_h2": "Guide",
     "read": "Leggi",
     "final_h2": "Prova HarmoniChords",
