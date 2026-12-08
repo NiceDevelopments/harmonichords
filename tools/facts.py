@@ -15,7 +15,7 @@ Quellen fuer alle Produktaussagen: D:/Claude/ChordGrid/store/listing-en.md, stor
 Store-Fassung: KEIN YouTube-/Online-Import, kein Internet - auf der Website nie YouTube als Funktion nennen.
 """
 
-RELEASED = False
+RELEASED = True
 
 PLAY_ID = "com.nicedevelopments.harmonichords"
 PLAY_URL = f"https://play.google.com/store/apps/details?id={PLAY_ID}"

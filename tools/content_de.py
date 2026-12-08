@@ -12,8 +12,8 @@ UI = {
     "nav_guitar": "Gitarre",
     "nav_piano": "Klavier",
     "nav_guides": "Anleitungen",
-    "cta": "App testen",
-    "cta_short": "App testen",
+    "cta": "App laden",
+    "cta_short": "App laden",
     "how": "So funktioniert es",
     "more": "Mehr",
     "badges": ["Android", "Offline", "Ohne Konto", "Ohne Werbung"],
@@ -79,7 +79,7 @@ PRIVACY = {
 }
 
 PRICE_FAQ = ("Was kostet die App?",
-             "Die Testversion ist kostenlos. Später gibt es eine kostenlose Fassung und optional einen einmaligen Kauf. Kein Abo, keine Werbung.")
+             "HarmoniChords ist kostenlos. Keine Werbung, kein Abo. Später ist ein optionaler einmaliger Kauf geplant; die kostenlose Fassung bleibt.")
 
 C = {
     "lang_name": "Deutsch",
@@ -280,7 +280,7 @@ C["home2"] = {
     "facts": ["Für Android-Telefone", "Die Analyse läuft auf dem Telefon, ohne Internet", "Kein Konto, keine Werbung",
               "Songs um bis zu 12 Halbtöne höher oder tiefer stellen", "Langsamer oder schneller abspielen: {tempo_min} bis {tempo_max} %",
               "Einzelne Takte zum Üben wiederholen", "App in {app_languages} Sprachen", "Akkord gedrückt halten, um ihn zu korrigieren"],
-    "price": "Die Testversion ist kostenlos. Später gibt es eine kostenlose Fassung und optional einen einmaligen Kauf. Kein Abo.",
+    "price": "HarmoniChords ist kostenlos. Keine Werbung, kein Abo. Später ist ein optionaler einmaliger Kauf geplant; die kostenlose Fassung bleibt.",
     "guides_h2": "Anleitungen",
     "read": "Lesen",
     "final_h2": "HarmoniChords testen",
