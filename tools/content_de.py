@@ -59,7 +59,7 @@ UI = {
         },
         "notescan": {
             "name": "NoteScan – Noten fotografieren",
-            "text": "Gedruckte Klaviernoten fotografieren und anhören. Die Erkennung läuft auf dem Telefon. Zurzeit im geschlossenen Test, gleiche Testergruppe wie HarmoniChords.",
+            "text": "Gedruckte Klaviernoten fotografieren und anhören. Die Erkennung läuft auf dem Telefon. Zurzeit im geschlossenen Test – Teilnahme über die Testergruppe.",
             "button": "NoteScan-Testseite",
         },
     },

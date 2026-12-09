@@ -59,7 +59,7 @@ UI = {
         },
         "notescan": {
             "name": "NoteScan – Sheet Music Scanner",
-            "text": "Photograph printed piano sheet music and hear it played. Recognition runs on the phone. Currently in a closed test, same tester group as HarmoniChords.",
+            "text": "Photograph printed piano sheet music and hear it played. Recognition runs on the phone. Currently in a closed test; join via the tester group.",
             "button": "NoteScan test page",
         },
     },

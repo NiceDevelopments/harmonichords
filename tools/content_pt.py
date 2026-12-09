@@ -60,7 +60,7 @@ UI = {
         },
         "notescan": {
             "name": "NoteScan – Sheet Music Scanner",
-            "text": "Fotografe partituras de piano impressas e ouça a música. O reconhecimento roda no celular. No momento em teste fechado, com o mesmo grupo de testadores do HarmoniChords.",
+            "text": "Fotografe partituras de piano impressas e ouça a música. O reconhecimento roda no celular. No momento em teste fechado; participe pelo grupo de testadores.",
             "button": "Página de teste do NoteScan",
         },
     },

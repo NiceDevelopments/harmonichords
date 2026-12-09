@@ -60,7 +60,7 @@ UI = {
         },
         "notescan": {
             "name": "NoteScan – Sheet Music Scanner",
-            "text": "Fotografa spartiti per pianoforte stampati e ascoltali. Il riconoscimento avviene sul telefono. Al momento in test chiuso, stesso gruppo di tester di HarmoniChords.",
+            "text": "Fotografa spartiti per pianoforte stampati e ascoltali. Il riconoscimento avviene sul telefono. Al momento in test chiuso; si partecipa tramite il gruppo dei tester.",
             "button": "Pagina di test di NoteScan",
         },
     },
