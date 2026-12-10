@@ -46,7 +46,7 @@ UI = {
     },
     "released": {
         "h2": "HarmoniChords herunterladen",
-        "text": "Kostenlos bei Google Play für Android.",
+        "text": "Kostenlos bei Google Play für Android, Vollversion als Einmalkauf.",
         "button": "Bei Google Play laden",
         "note": "Android · offline · ohne Konto",
     },
@@ -79,7 +79,7 @@ PRIVACY = {
 }
 
 PRICE_FAQ = ("Was kostet die App?",
-             "HarmoniChords ist kostenlos. Keine Werbung, kein Abo.")
+             "**Kostenlos nutzbar:** Akkorde erkennen (Dur/Moll), Raster, Abspielen, Aufnehmen und die Diagramme für Gitarre, Klavier und Mundharmonika (2. Position). **Vollversion als Einmalkauf, kein Abo, keine Werbung:** Septimen und alle Akkordzusätze, Umkehrungen wie D/F#, Tempo und Loop, Transponieren, weitere Positionen und Stimmungen der Mundharmonika, Teilen als Text. Den Preis zeigt der Play Store.")
 
 C = {
     "lang_name": "Deutsch",
@@ -280,7 +280,7 @@ C["home2"] = {
     "facts": ["Für Android-Telefone", "Die Analyse läuft auf dem Telefon, ohne Internet", "Kein Konto, keine Werbung",
               "Songs um bis zu 12 Halbtöne höher oder tiefer stellen", "Langsamer oder schneller abspielen: {tempo_min} bis {tempo_max} %",
               "Einzelne Takte zum Üben wiederholen", "App in {app_languages} Sprachen", "Akkord gedrückt halten, um ihn zu korrigieren"],
-    "price": "HarmoniChords ist kostenlos. Keine Werbung, kein Abo.",
+    "price": "**Kostenlos nutzbar:** Akkorde erkennen (Dur/Moll), Raster, Abspielen, Aufnehmen und die Diagramme für Gitarre, Klavier und Mundharmonika (2. Position). **Vollversion als Einmalkauf, kein Abo, keine Werbung:** Septimen und alle Akkordzusätze, Umkehrungen wie D/F#, Tempo und Loop, Transponieren, weitere Positionen und Stimmungen der Mundharmonika, Teilen als Text. Den Preis zeigt der Play Store.",
     "guides_h2": "Anleitungen",
     "read": "Lesen",
     "final_h2": "HarmoniChords testen",

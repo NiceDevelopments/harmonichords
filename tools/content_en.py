@@ -46,7 +46,7 @@ UI = {
     },
     "released": {
         "h2": "Download HarmoniChords",
-        "text": "Free on Google Play for Android.",
+        "text": "Free on Google Play for Android, full version as a one-time purchase.",
         "button": "Get it on Google Play",
         "note": "Android · works offline · no account",
     },
@@ -79,7 +79,7 @@ PRIVACY = {
 }
 
 PRICE_FAQ = ("What does it cost?",
-             "HarmoniChords is free. No ads, no subscription.")
+             "**Free to use:** chord detection (major/minor), the grid, playback, recording and the charts for guitar, piano and harmonica (2nd position). **Full version as a one-time purchase, no subscription, no ads:** sevenths and all chord extensions, inversions such as D/F#, tempo and loop, transposing, more harmonica positions and tunings, sharing as text. The Play Store shows the price.")
 
 C = {
     "lang_name": "English",
@@ -280,7 +280,7 @@ C["home2"] = {
     "facts": ["For Android phones", "Analysis runs on the phone, no internet needed", "No account, no ads",
               "Move a song up or down by up to 12 semitones", "Play slower or faster: {tempo_min} to {tempo_max} %",
               "Loop single bars for practice", "App in {app_languages} languages", "Long-press a chord to correct it"],
-    "price": "HarmoniChords is free. No ads, no subscription.",
+    "price": "**Free to use:** chord detection (major/minor), the grid, playback, recording and the charts for guitar, piano and harmonica (2nd position). **Full version as a one-time purchase, no subscription, no ads:** sevenths and all chord extensions, inversions such as D/F#, tempo and loop, transposing, more harmonica positions and tunings, sharing as text. The Play Store shows the price.",
     "guides_h2": "Guides",
     "read": "Read",
     "final_h2": "Test HarmoniChords",

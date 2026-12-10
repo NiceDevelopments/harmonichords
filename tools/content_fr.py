@@ -47,7 +47,7 @@ UI = {
     },
     "released": {
         "h2": "Télécharger HarmoniChords",
-        "text": "Gratuit sur Google Play pour Android.",
+        "text": "Gratuit sur Google Play pour Android, version complète en achat unique.",
         "button": "Disponible sur Google Play",
         "note": "Android · hors ligne · sans compte",
     },
@@ -80,7 +80,7 @@ PRIVACY = {
 }
 
 PRICE_FAQ = ("Combien ça coûte ?",
-             "HarmoniChords est gratuit. Pas de pub, pas d’abonnement.")
+             "**Gratuit :** détection des accords (majeur/mineur), grille, lecture, enregistrement et schémas pour guitare, piano et harmonica (2e position). **Version complète en achat unique, sans abonnement ni pub :** septièmes et toutes les extensions, renversements comme D/F#, tempo et boucle, transposition, autres positions et accordages d’harmonica, partage en texte. Le prix s’affiche dans le Play Store.")
 
 C = {
     "lang_name": "Français",
@@ -281,7 +281,7 @@ C["home2"] = {
     "facts": ["Pour téléphones Android", "L’analyse se fait sur le téléphone, sans Internet", "Pas de compte, pas de publicité",
               "Monter ou descendre une chanson jusqu’à 12 demi-tons", "Lire plus lentement ou plus vite : de {tempo_min} à {tempo_max} %",
               "Mettre des mesures en boucle pour s’entraîner", "App en {app_languages} langues", "Appui long sur un accord pour le corriger"],
-    "price": "HarmoniChords est gratuit. Pas de pub, pas d’abonnement.",
+    "price": "**Gratuit :** détection des accords (majeur/mineur), grille, lecture, enregistrement et schémas pour guitare, piano et harmonica (2e position). **Version complète en achat unique, sans abonnement ni pub :** septièmes et toutes les extensions, renversements comme D/F#, tempo et boucle, transposition, autres positions et accordages d’harmonica, partage en texte. Le prix s’affiche dans le Play Store.",
     "guides_h2": "Guides",
     "read": "Lire",
     "final_h2": "Tester HarmoniChords",

@@ -47,7 +47,7 @@ UI = {
     },
     "released": {
         "h2": "Descargar HarmoniChords",
-        "text": "Gratis en Google Play para Android.",
+        "text": "Gratis en Google Play para Android, versión completa como compra única.",
         "button": "Disponible en Google Play",
         "note": "Android · sin conexión · sin cuenta",
     },
@@ -80,7 +80,7 @@ PRIVACY = {
 }
 
 PRICE_FAQ = ("¿Cuánto cuesta?",
-             "HarmoniChords es gratis. Sin anuncios, sin suscripción.")
+             "**Gratis:** detección de acordes (mayor/menor), cuadrícula, reproducción, grabación y los diagramas para guitarra, piano y armónica (2.ª posición). **Versión completa como compra única, sin suscripción ni anuncios:** séptimas y todas las extensiones, inversiones como D/F#, tempo y loop, transposición, más posiciones y afinaciones de armónica, compartir como texto. El precio aparece en Play Store.")
 
 C = {
     "lang_name": "Español",
@@ -281,7 +281,7 @@ C["home2"] = {
     "facts": ["Para teléfonos Android", "El análisis se hace en el teléfono, sin internet", "Sin cuenta, sin anuncios",
               "Sube o baja una canción hasta 12 semitonos", "Reproduce más lento o más rápido: del {tempo_min} al {tempo_max} %",
               "Repite compases sueltos para practicar", "App en {app_languages} idiomas", "Mantén pulsado un acorde para corregirlo"],
-    "price": "HarmoniChords es gratis. Sin anuncios, sin suscripción.",
+    "price": "**Gratis:** detección de acordes (mayor/menor), cuadrícula, reproducción, grabación y los diagramas para guitarra, piano y armónica (2.ª posición). **Versión completa como compra única, sin suscripción ni anuncios:** séptimas y todas las extensiones, inversiones como D/F#, tempo y loop, transposición, más posiciones y afinaciones de armónica, compartir como texto. El precio aparece en Play Store.",
     "guides_h2": "Guías",
     "read": "Leer",
     "final_h2": "Probar HarmoniChords",

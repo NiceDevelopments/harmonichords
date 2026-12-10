@@ -47,7 +47,7 @@ UI = {
     },
     "released": {
         "h2": "Baixar o HarmoniChords",
-        "text": "Grátis no Google Play para Android.",
+        "text": "Grátis no Google Play para Android, versão completa como compra única.",
         "button": "Disponível no Google Play",
         "note": "Android · funciona offline · sem conta",
     },
@@ -80,7 +80,7 @@ PRIVACY = {
 }
 
 PRICE_FAQ = ("Quanto custa?",
-             "O HarmoniChords é grátis. Sem anúncios, sem assinatura.")
+             "**Grátis:** detecção de acordes (maior/menor), grade, reprodução, gravação e os diagramas para violão, piano e gaita (2ª posição). **Versão completa como compra única, sem assinatura e sem anúncios:** sétimas e todas as extensões, inversões como D/F#, andamento e loop, transposição, mais posições e afinações de gaita, compartilhar como texto. O preço aparece na Play Store.")
 
 C = {
     "lang_name": "Português",
@@ -281,7 +281,7 @@ C["home2"] = {
     "facts": ["Para celulares Android", "A análise roda no celular, sem internet", "Sem conta, sem anúncios",
               "Suba ou desça uma música em até 12 semitons", "Toque mais devagar ou mais rápido: de {tempo_min} a {tempo_max} %",
               "Repita compassos isolados para praticar", "App em {app_languages} idiomas", "Toque e segure um acorde para corrigi-lo"],
-    "price": "O HarmoniChords é grátis. Sem anúncios, sem assinatura.",
+    "price": "**Grátis:** detecção de acordes (maior/menor), grade, reprodução, gravação e os diagramas para violão, piano e gaita (2ª posição). **Versão completa como compra única, sem assinatura e sem anúncios:** sétimas e todas as extensões, inversões como D/F#, andamento e loop, transposição, mais posições e afinações de gaita, compartilhar como texto. O preço aparece na Play Store.",
     "guides_h2": "Guias",
     "read": "Ler",
     "final_h2": "Testar o HarmoniChords",
