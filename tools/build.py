@@ -153,8 +153,14 @@ def link_target(code, t):
     raise ValueError(f"Unbekanntes Linkziel {t!r}")
 
 
+# Kennzeichen für Funktionen der Vollversion (seit 10.12.2026): „{pro}“ am Ende eines Listenpunkts.
+PRO = {"de": "Vollversion", "en": "Full version", "es": "Versión completa", "pt": "Versão completa",
+       "fr": "Version complète", "it": "Versione completa", "ja": "フル版"}
+
+
 def inline(code, s):
     s = e(s, quote=False)
+    s = s.replace(" {pro}", f' <span class="pro">{e(PRO[code])}</span>')
     s = re.sub(r"\*\*(.+?)\*\*", r"<strong>\1</strong>", s)
     s = re.sub(r"(?<![*\w])\*(?=\S)([^*\n]+?)(?<=\S)\*(?![*\w])", r"<em>\1</em>", s)
     s = re.sub(r"\^(\w+)\^", r"<sup>\1</sup>", s)
