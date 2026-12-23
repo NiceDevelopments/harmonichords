@@ -60,8 +60,8 @@ UI = {
         },
         "notescan": {
             "name": "NoteScan – Sheet Music Scanner",
-            "text": "Fotografe partituras de piano impressas e ouça a música. O reconhecimento roda no celular. No momento em teste fechado; participe pelo grupo de testadores.",
-            "button": "Página de teste do NoteScan",
+            "text": "Fotografe partituras de piano impressas e ouça a música. O reconhecimento roda no celular.",
+            "button": "Disponível no Google Play",
         },
     },
     "capo_tool": {
@@ -289,4 +289,15 @@ C["home2"] = {
     "final_btn1": "1. Entrar no grupo de testadores",
     "final_btn2": "2. Abrir a página de teste no Google Play",
     "final_small": "Entrar no grupo libera o teste. Na página de teste, toque em **Tornar-se testador** e depois instale o app pelo Google Play.",
+}
+
+C["home2"]["video"] = {
+    "h2": "Toque junto com músicas de apps de vídeo",
+    "lead": "O HarmoniChords grava uma música que toca em um app de vídeo e mostra os acordes já durante a gravação, em uma pequena janela sobre o vídeo.",
+    "steps": [
+        ("Comece a gravar", "No app de vídeo, toque em “Compartilhar”, escolha HarmoniChords e toque em “{start}”. A gravação começa e o vídeo abre."),
+        ("Reproduza o vídeo", "A janela pequena mostra em tamanho grande o acorde que está tocando agora e, menor, o anterior. Depois de cerca de 12 segundos de música aparece o tom provável."),
+        ("Aguarde a análise", "Quando o vídeo termina, a gravação para sozinha. Em seguida, o HarmoniChords analisa a música inteira como um arquivo de áudio: grade de acordes, andamento, fórmula de compasso e diagramas. Quando terminar, toque na janela pequena para abrir a música."),
+    ],
+    "aria": "Janela pequena do app sobre um vídeo: tempo de gravação, acorde anterior E7, acorde atual A7 e abaixo o tom provável",
 }

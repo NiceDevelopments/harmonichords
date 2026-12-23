@@ -59,8 +59,8 @@ UI = {
         },
         "notescan": {
             "name": "NoteScan – Noten fotografieren",
-            "text": "Gedruckte Klaviernoten fotografieren und anhören. Die Erkennung läuft auf dem Telefon. Zurzeit im geschlossenen Test – Teilnahme über die Testergruppe.",
-            "button": "NoteScan-Testseite",
+            "text": "Gedruckte Klaviernoten fotografieren und anhören. Die Erkennung läuft auf dem Telefon.",
+            "button": "Bei Google Play laden",
         },
     },
     "capo_tool": {
@@ -288,4 +288,16 @@ C["home2"] = {
     "final_btn1": "1. Testergruppe beitreten",
     "final_btn2": "2. Testseite bei Google Play öffnen",
     "final_small": "Der Gruppenbeitritt schaltet den Test frei. Auf der Testseite tippst du auf **Tester werden** und installierst die App dann aus Google Play.",
+}
+
+# Songs aus Video-Apps (14.12.2026, Store 1.7). Mikrofon/Mitschnitt bewusst offen lassen. {start} = Knopf der App.
+C["home2"]["video"] = {
+    "h2": "Songs aus Video-Apps mitspielen",
+    "lead": "HarmoniChords nimmt einen Song auf, der in einer Video-App läuft, und zeigt die Akkorde schon während der Aufnahme in einem kleinen Fenster über dem Video.",
+    "steps": [
+        ("Aufnahme starten", "Tippe in der Video-App auf „Teilen“, wähle HarmoniChords und tippe dann auf „{start}“. Die Aufnahme beginnt und das Video öffnet sich."),
+        ("Video abspielen", "Das kleine Fenster zeigt groß den Akkord, der gerade klingt, und klein den vorigen. Nach etwa 12 Sekunden Musik kommt die vermutete Tonart dazu."),
+        ("Analyse abwarten", "Ist das Video zu Ende, stoppt die Aufnahme von selbst. Danach analysiert HarmoniChords den ganzen Song wie eine Audiodatei: Raster, Tempo, Taktart und Griffbilder. Ist die Analyse fertig, öffnest du den Song mit einem Tipp auf das kleine Fenster."),
+    ],
+    "aria": "Kleines Fenster der App über einem Video: Aufnahmezeit, voriger Akkord E7, aktueller Akkord A7, darunter die vermutete Tonart",
 }

@@ -109,3 +109,31 @@ html, body { overflow-x: clip; }
   .stage { height: auto; } .pin { position: static; height: auto; }
   .rail { transition: none; } .belt { animation: none; } .marquee { overflow-x: auto; }
 }
+
+/* ---------- Songs aus Video-Apps (14.12.2026): Nachbau des Bild-im-Bild-Fensters über einem Video */
+.vid-in { display: grid; grid-template-columns: minmax(0, 320px) minmax(0, 1fr); gap: 56px; align-items: center; max-width: 960px; margin: 0 auto; }
+.sec.vid h2 { text-align: left; margin: 0 0 .5em; }
+.vid-txt .lead { font-size: 1.15rem; margin: 0 0 1.4em; max-width: 34em; }
+.vid-txt ol { list-style: none; counter-reset: st; margin: 0; padding: 0; display: grid; gap: 1.1em; }
+.vid-txt li { counter-increment: st; position: relative; padding-left: 3.1em; max-width: 34em; }
+.vid-txt li::before { content: counter(st); position: absolute; left: 0; top: -.1em; width: 2.1em; height: 2.1em; border-radius: 50%;
+  background: var(--yellow); color: #151616; font-weight: 700; display: grid; place-items: center; }
+.vid-txt li b { display: block; font-size: 1.1rem; margin-bottom: .15em; }
+.vid-phone { background: #0d0f14; border-radius: 34px; padding: 9px; box-shadow: 0 30px 60px -30px rgba(0,0,0,.5); }
+.vid-scr { position: relative; border-radius: 26px; overflow: hidden; background: #111; }
+.vid-scr > img { display: block; width: 100%; height: auto; }
+.vid-bar { position: absolute; left: 7%; right: 7%; bottom: 5%; height: 4px; border-radius: 2px; background: rgba(255,255,255,.35); }
+.vid-bar i { position: absolute; left: 0; top: 0; bottom: 0; width: 38%; border-radius: 2px; background: #fff; }
+.pip { position: absolute; right: 5%; bottom: 10%; width: 74%; aspect-ratio: 4 / 3; border-radius: 14px; background: #151a26; color: #fff;
+  box-shadow: 0 14px 30px rgba(0,0,0,.55); display: grid; grid-template-rows: auto 1fr auto; padding: 7% 6% 6%; container-type: inline-size; }
+.pip-t { display: flex; align-items: center; justify-content: center; gap: .4em; font: 400 8cqi/1 ui-monospace, monospace; }
+.pip-t i { width: .55em; height: .55em; border-radius: 50%; background: #e5484d; }
+.pip-c { display: flex; align-items: center; justify-content: center; gap: .3em; }
+.pip-c .prev { font-size: 10cqi; opacity: .45; }
+.pip-c b { font-size: 34cqi; font-weight: 600; line-height: 1; }
+.pip-c sup { font-size: .5em; vertical-align: .9em; }
+.pip-k { text-align: center; font-size: 7.4cqi; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+@media (max-width: 760px) {
+  .vid-in { grid-template-columns: 1fr; gap: 32px; }
+  .vid-phone { width: min(280px, 78vw); justify-self: center; }
+}

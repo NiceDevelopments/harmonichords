@@ -59,8 +59,8 @@ UI = {
         },
         "notescan": {
             "name": "NoteScan – Sheet Music Scanner",
-            "text": "Photograph printed piano sheet music and hear it played. Recognition runs on the phone. Currently in a closed test; join via the tester group.",
-            "button": "NoteScan test page",
+            "text": "Photograph printed piano sheet music and hear it played. Recognition runs on the phone.",
+            "button": "Get it on Google Play",
         },
     },
     "capo_tool": {
@@ -288,4 +288,16 @@ C["home2"] = {
     "final_btn1": "1. Join the tester group",
     "final_btn2": "2. Open the test page on Google Play",
     "final_small": "Joining the group unlocks the test. On the test page, tap **Become a tester**, then install the app from Google Play.",
+}
+
+# Songs from video apps (Dec 14, 2026, store 1.7). Leave microphone vs. capture open. {start} = button label in the app.
+C["home2"]["video"] = {
+    "h2": "Play along with songs from video apps",
+    "lead": "HarmoniChords records a song playing in a video app and shows the chords while it records, in a small window on top of the video.",
+    "steps": [
+        ("Start recording", "In the video app, tap “Share” and choose HarmoniChords, then tap “{start}”. The recording starts and the video opens."),
+        ("Play the video", "The small window shows the chord playing right now in large type and the previous one in small type. After about 12 seconds of music, the likely key appears."),
+        ("Wait for the analysis", "When the video ends, the recording stops by itself. HarmoniChords then analyzes the whole song like an audio file: chord grid, tempo, time signature and charts. When it is done, tap the small window to open the song."),
+    ],
+    "aria": "Small app window on top of a video: recording time, previous chord E7, current chord A7, the likely key below",
 }

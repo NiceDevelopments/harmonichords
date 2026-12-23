@@ -453,6 +453,31 @@ def mock_start(code):
 <p>{e(app_text(code, 'Phone.Home.Empty.Offline'))}</p></div>"""
 
 
+def chord_html(name):
+    """Akkord wie in der App: Septime hochgestellt (A7 → A⁷)."""
+    return f"{e(name[:-1])}<sup>7</sup>" if name.endswith("7") else e(name)
+
+
+def video_rec(code):
+    """Abschnitt „Songs aus Video-Apps“ (14.12.2026): Nachbau des Bild-im-Bild-Fensters der App über einem Video.
+    Texte im Fenster (Knopf, „Tonart vermutlich“, Tonartname) kommen aus den App-Übersetzungen."""
+    v = C[code]["home2"]["video"]
+    start = app_text(code, "Phone.LinkRecord.Start")
+    key = app_text(code, "Phone.Record.LiveKey").replace("{0}", app_text(code, "Key.Major").replace("{0}", "A"))
+    steps = "".join(f"<li><b>{e(t)}</b>{inline(code, d.replace('{start}', start))}</li>" for t, d in v["steps"])
+    return f"""<section class="sec vid"><div class="vid-in">
+<div class="vid-phone" role="img" aria-label="{e(v['aria'])}"><div class="vid-scr">
+<img src="{href('/img/video-stage.webp')}" width="600" height="1050" alt="" loading="lazy">
+<div class="vid-bar" aria-hidden="true"><i></i></div>
+<div class="pip" aria-hidden="true"><div class="pip-t"><i></i>0:23</div>
+<div class="pip-c"><span class="prev">{chord_html('E7')}</span><b>{chord_html('A7')}</b></div>
+<div class="pip-k">{e(key)}</div></div>
+</div></div>
+<div class="vid-txt"><h2>{e(v['h2'])}</h2><p class="lead">{inline(code, v['lead'])}</p><ol>{steps}</ol></div>
+</div></section>
+"""
+
+
 def scene(code):
     h = C[code]["home2"]
     left = lambda k: f"{10.51 + (k - 1) * 8.1675 + 2.805:.3f}%"
@@ -518,7 +543,7 @@ def home_v2(code):
 <figure><img src="{href('/img/grid-numbers.webp')}" width="760" height="470" alt="{e(h['img_grid_alt'])}" loading="lazy"><b>{e(st[1][0])}</b>{inline(code, st[1][1])}</figure>
 <figure><img src="{href('/img/harp-card.webp')}" width="760" height="508" alt="{e(h['img_harp_alt'])}" loading="lazy"><b>{e(st[2][0])}</b>{inline(code, st[2][1])}</figure>
 </div></section>
-<section class="sec"><h2>{e(h['inst_h2'])}</h2><p class="price" style="margin:0 0 1.4em">{inline(code, h['inst_intro'])}</p><div class="three two">
+{video_rec(code)}<section class="sec"><h2>{e(h['inst_h2'])}</h2><p class="price" style="margin:0 0 1.4em">{inline(code, h['inst_intro'])}</p><div class="three two">
 <figure><img src="{href('/img/guitar-card.webp')}" width="760" height="394" alt="{e(h['guitar'][2])}" loading="lazy"><b>{e(h['guitar'][0])}</b>{inline(code, h['guitar'][1])} <a href="{href(page_path(code, 'guitar'))}">{e(u['more'])}</a></figure>
 <figure><img src="{href('/img/piano-card.webp')}" width="760" height="394" alt="{e(h['piano'][2])}" loading="lazy"><b>{e(h['piano'][0])}</b>{inline(code, h['piano'][1])} <a href="{href(page_path(code, 'piano'))}">{e(u['more'])}</a></figure>
 </div></section>

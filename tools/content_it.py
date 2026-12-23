@@ -60,8 +60,8 @@ UI = {
         },
         "notescan": {
             "name": "NoteScan – Sheet Music Scanner",
-            "text": "Fotografa spartiti per pianoforte stampati e ascoltali. Il riconoscimento avviene sul telefono. Al momento in test chiuso; si partecipa tramite il gruppo dei tester.",
-            "button": "Pagina di test di NoteScan",
+            "text": "Fotografa spartiti per pianoforte stampati e ascoltali. Il riconoscimento avviene sul telefono.",
+            "button": "Disponibile su Google Play",
         },
     },
     "capo_tool": {
@@ -289,4 +289,15 @@ C["home2"] = {
     "final_btn1": "1. Entra nel gruppo dei tester",
     "final_btn2": "2. Apri la pagina di test su Google Play",
     "final_small": "Entrando nel gruppo si sblocca il test. Nella pagina di test tocca **Diventa un tester** e poi installa l’app da Google Play.",
+}
+
+C["home2"]["video"] = {
+    "h2": "Suona insieme alle canzoni delle app video",
+    "lead": "HarmoniChords registra una canzone che suona in un’app video e mostra gli accordi già durante la registrazione, in una piccola finestra sopra il video.",
+    "steps": [
+        ("Avvia la registrazione", "Nell’app video tocca «Condividi», scegli HarmoniChords e poi tocca «{start}». La registrazione parte e si apre il video."),
+        ("Riproduci il video", "La piccola finestra mostra in grande l’accordo che suona in questo momento e in piccolo quello precedente. Dopo circa 12 secondi di musica compare la tonalità probabile."),
+        ("Attendi l’analisi", "Quando il video finisce, la registrazione si ferma da sola. Poi HarmoniChords analizza l’intera canzone come un file audio: griglia degli accordi, tempo, metro e schemi. Quando ha finito, tocca la piccola finestra per aprire la canzone."),
+    ],
+    "aria": "Piccola finestra dell’app sopra un video: tempo di registrazione, accordo precedente E7, accordo attuale A7 e sotto la tonalità probabile",
 }
