@@ -12,6 +12,8 @@ G = {
         "title": "Harmonica Guitar Key Chart: Harmonica for Each Song Key",
         "desc": "Harmonica guitar key chart for all 12 keys: which harmonica fits in 1st, 2nd and 3rd position, for minor songs and with a capo on the guitar.",
         "h1": "Harmonica guitar key chart",
+        "updated": "2026-12-25",
+        "updated_text": "December 25, 2026",
         "lead": "For blues, rock and country, use a harmonica a fourth above the song key (2nd position): G needs a C harmonica, A needs D, E needs A, D needs G. For major melodies, use the song key itself (1st position); for minor songs, a harmonica a whole step below (3rd position).",
         "body": [
             ("h2", "The three common positions"),
@@ -39,6 +41,7 @@ G = {
                 ["Bb", "Bb", "Eb", "Ab"],
                 ["B", "B", "E", "A"],
             ]),
+            ("get", "**Not sure what key the song is in?** HarmoniChords finds it from a recording or an audio file and suggests the harmonica for 2nd position."),
             ("tip", "Rule for 2nd position: count four notes up the major scale from the song key, the key itself is 1. G – A – B – **C**: a song in G needs a C harmonica. Harmonicas are sold as Db, Eb, F#, Ab and Bb, so the chart uses these names."),
             ("img", "harp-card", "HarmoniChords harmonica chart for an F7 chord on an F harmonica, with blow and draw holes and chord tones in color", "HarmoniChords shows a chart like this for every chord: holes to blow or draw, with root, third and fifth in color."),
 

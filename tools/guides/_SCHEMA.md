@@ -31,6 +31,8 @@ G = {
 - `("app", "Ein Satz, warum HarmoniChords hier hilft.", "home"|"guitar"|"piano")` – Kasten mit Knopf zur App-Seite.
   **Genau einmal pro Anleitung**, an der Stelle, wo der Leser merkt „von Hand ist das mühsam“ (meist nach der
   manuellen Methode). Kein Werbegeschrei – sachlich, ein Satz.
+- `("get", "Ein Satz.")` – kurzer Store-Hinweis direkt hinter der wichtigsten Tabelle, Knopf führt zum Play-Eintrag.
+  Höchstens einmal, nur auf Seiten mit vielen Google-Besuchern (seit 25.12.2026).
 - `("tool", "capo")` – interaktiver Rechner Griffform + Kapo → klingende Tonart → Mundharmonika (1./2./3. Position).
   Nur in harmonica_guitar_key_chart und capo_chart.
 - `("faq", [("Frage?", "Antwort."), …])` – 3–5 echte Fragen aus der Suche („People also ask“), kurze Antworten.

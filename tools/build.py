@@ -647,6 +647,10 @@ def block(code, b):
         return (f'<aside class="app-box"><img src="{href("/img/icon-192.png")}" width="64" height="64" alt="">'
                 f'<div><strong>HarmoniChords</strong><p>{inline(code, b[1])}</p>'
                 f'<a class="btn btn-small" href="{href(page_path(code, b[2] if len(b) > 2 else "home"))}">{e(u["app_box_button"])}</a></div></aside>')
+    if k == "get":  # kurzer Store-Hinweis direkt hinter der Antwort (SEO-Analyse 25.12.2026), Knopf fuehrt zum Play-Eintrag
+        return (f'<aside class="app-box"><img src="{href("/img/icon-192.png")}" width="64" height="64" alt="">'
+                f'<div><p>{inline(code, b[1])}</p>'
+                f'<a class="btn btn-small" href="{e(cta_url(code))}">{e(C[code]["ui"]["released"]["button"])}</a></div></aside>')
     if k == "tool" and b[1] == "capo":
         t = C[code]["ui"]["capo_tool"]
         shapes = "".join(f'<option value="{v}">{n}</option>' for n, v in
@@ -745,6 +749,7 @@ def write(path, text):
 
 def main():
     urls = []
+    lastmod = {guide_path(c, gid): G[gid][c]["updated"] for gid in GUIDE_ORDER for c in LOCALES if c in G[gid] and "updated" in G[gid][c]}
     for code in LOCALES:
         for page in PAGES:
             if page in C[code]["pages"]:
@@ -756,7 +761,7 @@ def main():
                     urls.append(write(guide_path(code, gid), guide_page(code, gid)))
     sm = ['<?xml version="1.0" encoding="UTF-8"?>',
           '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
-    sm += [f"  <url><loc>{abs_url(u)}</loc><lastmod>{TODAY}</lastmod></url>" for u in urls]
+    sm += [f"  <url><loc>{abs_url(u)}</loc><lastmod>{lastmod.get(u, TODAY)}</lastmod></url>" for u in urls]
     sm.append("</urlset>")
     (ROOT / "sitemap.xml").write_text("\n".join(sm) + "\n", encoding="utf-8", newline="\n")
     (ROOT / "robots.txt").write_text(f"User-agent: *\nAllow: /\n\nSitemap: {abs_url('/sitemap.xml')}\n",
