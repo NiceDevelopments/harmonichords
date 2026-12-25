@@ -51,6 +51,15 @@ UI = {
         "button": "Disponible en Google Play",
         "note": "Android · sin conexión · sin cuenta",
     },
+    # Windows-Fassung im Microsoft Store (seit 25.12.2026)
+    "windows": {
+        "h2": "También para Windows",
+        "text": "HarmoniChords también funciona en PC con Windows 10 u 11. A la izquierda avanza la cuadrícula de acordes, a la derecha están los diagramas para armónica, guitarra o piano.",
+        "more": "Con **Sonido del PC** grabas una canción que está sonando en tu PC. La grabación se detiene sola al final de la canción y después empieza el análisis. Puedes abrir archivos de audio o arrastrarlos a la ventana. La ventana pequeña sobre las apps de vídeo solo existe en Android.",
+        "price": "**3,99 €** en Alemania; la Microsoft Store muestra el precio de tu país. Compra única con todas las funciones, sin suscripción, sin anuncios y sin versión de prueba. La compra solo vale para Windows, no para la app de Android.",
+        "button": "Ver en la Microsoft Store",
+        "alt": "HarmoniChords en Windows: cuadrícula de acordes a la izquierda, diagramas a la derecha",
+    },
     "more_apps": {
         "h2": "Otras apps de Nice Developments",
         "cheatsheet": {
@@ -80,7 +89,7 @@ PRIVACY = {
 }
 
 PRICE_FAQ = ("¿Cuánto cuesta?",
-             "**Gratis:** detección de acordes (mayor/menor), cuadrícula, reproducción, grabación, números y grados romanos, y los diagramas para guitarra, piano y armónica (2.ª posición, afinación Richter). **Versión completa como compra única, sin suscripción ni anuncios:** séptimas y todas las extensiones, inversiones como D/F#, tempo y loop, transposición, más posiciones y afinaciones de armónica, exportar como texto. El precio aparece en Play Store.")
+             "**Gratis en Android:** detección de acordes (mayor/menor), cuadrícula, reproducción, grabación, números y grados romanos, y los diagramas para guitarra, piano y armónica (2.ª posición, afinación Richter). **Versión completa como compra única, sin suscripción ni anuncios:** séptimas y todas las extensiones, inversiones como D/F#, tempo y loop, transposición, más posiciones y afinaciones de armónica, exportar como texto. El precio aparece en Play Store. La versión para Windows es una compra única aparte, sin versión gratuita: ver [También para Windows](windows).")
 
 C = {
     "lang_name": "Español",
@@ -135,7 +144,7 @@ C = {
                     ("¿Necesito conexión a internet?", "No."),
                     ("¿Cuánto tarda el análisis?", "Alrededor de un minuto para una canción normal."),
                     PRICE_FAQ,
-                    ("¿Hay versión para iPhone?", "No, solo para Android."),
+                    ("¿Hay versión para iPhone?", "No, solo para Android y [Windows](windows)."),
                 ]},
                 {"type": "beta"},
                 {"type": "guides", "h2": "Guías",
@@ -281,7 +290,7 @@ C["home2"] = {
     "facts": ["Para teléfonos Android", "El análisis se hace en el teléfono, sin internet", "Sin cuenta, sin anuncios",
               "Sube o baja una canción hasta 12 semitonos {pro}", "Reproduce más lento o más rápido: del {tempo_min} al {tempo_max} % {pro}",
               "Repite compases sueltos para practicar {pro}", "App en {app_languages} idiomas", "Mantén pulsado un acorde para corregirlo"],
-    "price": "**Gratis:** detección de acordes (mayor/menor), cuadrícula, reproducción, grabación, números y grados romanos, y los diagramas para guitarra, piano y armónica (2.ª posición, afinación Richter). **Versión completa como compra única, sin suscripción ni anuncios:** séptimas y todas las extensiones, inversiones como D/F#, tempo y loop, transposición, más posiciones y afinaciones de armónica, exportar como texto. El precio aparece en Play Store.",
+    "price": "**Gratis en Android:** detección de acordes (mayor/menor), cuadrícula, reproducción, grabación, números y grados romanos, y los diagramas para guitarra, piano y armónica (2.ª posición, afinación Richter). **Versión completa como compra única, sin suscripción ni anuncios:** séptimas y todas las extensiones, inversiones como D/F#, tempo y loop, transposición, más posiciones y afinaciones de armónica, exportar como texto. El precio aparece en Play Store. La versión para Windows es una compra única aparte, sin versión gratuita: ver [También para Windows](windows).",
     "guides_h2": "Guías",
     "read": "Leer",
     "final_h2": "Probar HarmoniChords",

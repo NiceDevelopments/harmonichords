@@ -104,6 +104,9 @@ def has_guides(code):
     return any(code in G[g] for g in GUIDE_IDS)
 
 
+WIN_HL = {"de": "de-DE", "en": "en-US", "es": "es-ES", "pt": "pt-BR", "fr": "fr-FR", "it": "it-IT", "ja": "ja-JP"}
+
+
 def cta_url(code):
     # Nach der Freigabe: Play-Link mit Sprache und Herkunft (Play Console -> Akquisition zeigt "website-<sprache>").
     # Keine utm-Kennungen in FORENlinks (Marketing-Regel) - das hier ist die eigene Website, dort erlaubt.
@@ -142,6 +145,8 @@ def link_target(code, t):
         return cta_url(code)
     if t == "test":
         return F.TEST_URL
+    if t == "windows":
+        return "#windows"
     if t == "group":
         return F.GROUP_URL
     if t.startswith("cheatsheet:"):
@@ -318,6 +323,18 @@ def beta(code):
 <div>{('<p class="kicker">' + e(b['kicker']) + '</p>') if b.get('kicker') else ''}<h2>{e(b['h2'])}</h2><p>{inline(code, b['text'])}</p><ol>{steps}</ol></div>
 <div class="beta-actions"><a class="btn step-btn" href="{F.GROUP_URL}" target="_blank" rel="noopener"><span class="n">1</span>{e(b['button'])}</a>{second}<p class="cta-note" style="color:#3b3410">{inline(code, b['note'])}</p></div>
 </div></div></section>"""
+
+
+def windows(code, page):
+    """Abschnitt „Auch für Windows“ direkt unter dem Android-Kasten (Startseite, Gitarre, Klavier)."""
+    w = C[code]["ui"]["windows"]
+    return f"""<section class="block win" id="windows"><div class="wrap">
+<div><h2>{e(w['h2'])}</h2><p>{inline(code, w['text'])}</p><p>{inline(code, w['more'])}</p>
+<p class="win-price">{inline(code, w['price'])}</p>
+<a class="btn ghost" href="{F.WINDOWS_STORE}?hl={WIN_HL[code]}" rel="noopener">{e(w['button'])}</a></div>
+<img src="{href(f'/img/windows/{page}-{code}.webp')}" width="1350" height="760" alt="{e(w['alt'])}" loading="lazy">
+</div></section>
+"""
 
 
 def app_link(code, app):
@@ -568,6 +585,7 @@ def home_v2(code):
 <h2>{e(r['h2'])}</h2><p>{inline(code, r['text'])}</p>
 <div class="steps"><a class="big" href="{cta_url(code)}">{e(r['button'])}</a></div><p class="small">{e(r['note'])}</p></div></section>
 """
+        out += windows(code, "home")
     else:
         out += f"""<section class="final" id="get"><div class="in">
 <img class="icon" src="{href('/img/icon-512.png')}" width="136" height="136" alt="">
@@ -618,6 +636,8 @@ def landing(code, page):
         if i == 1:
             out += '<span id="how"></span>'
         out += section(code, s, i)
+        if s["type"] == "beta" and F.RELEASED:
+            out += windows(code, page)
     return out + footer(code)
 
 

@@ -50,6 +50,15 @@ UI = {
         "button": "Get it on Google Play",
         "note": "Android · works offline · no account",
     },
+    # Windows-Fassung im Microsoft Store (seit 25.12.2026)
+    "windows": {
+        "h2": "Also available for Windows",
+        "text": "HarmoniChords also runs on PCs with Windows 10 or 11. The chord grid on the left follows the song; the charts for harmonica, guitar or piano are on the right.",
+        "more": "With **PC sound** you record a song that is playing on your PC. Recording stops by itself at the end of the song, then the analysis starts. You can open audio files or drag them into the window. The small window on top of video apps is only in the Android app.",
+        "price": "**€3.99** in Germany; the Microsoft Store shows the price for your country. One-time purchase with all features, no subscription, no ads, no trial version. It covers Windows only, not the Android app.",
+        "button": "View in the Microsoft Store",
+        "alt": "HarmoniChords on Windows: chord grid on the left, charts on the right",
+    },
     "more_apps": {
         "h2": "Other apps by Nice Developments",
         "cheatsheet": {
@@ -79,7 +88,7 @@ PRIVACY = {
 }
 
 PRICE_FAQ = ("What does it cost?",
-             "**Free to use:** chord detection (major/minor), the grid, playback, recording, numbers and Roman numerals, and the charts for guitar, piano and harmonica (2nd position, Richter tuning). **Full version as a one-time purchase, no subscription, no ads:** sevenths and all chord extensions, inversions such as D/F#, tempo and loop, transposing, more harmonica positions and tunings, export as text. The Play Store shows the price.")
+             "**Free to use on Android:** chord detection (major/minor), the grid, playback, recording, numbers and Roman numerals, and the charts for guitar, piano and harmonica (2nd position, Richter tuning). **Full version as a one-time purchase, no subscription, no ads:** sevenths and all chord extensions, inversions such as D/F#, tempo and loop, transposing, more harmonica positions and tunings, export as text. The Play Store shows the price. The Windows version is a separate one-time purchase with no free version, see [Also available for Windows](windows).")
 
 C = {
     "lang_name": "English",
@@ -134,7 +143,7 @@ C = {
                     ("Do I need an internet connection?", "No."),
                     ("How long does the analysis take?", "About a minute for a normal song."),
                     PRICE_FAQ,
-                    ("Is there an iPhone version?", "No, only Android."),
+                    ("Is there an iPhone version?", "No, only Android and [Windows](windows)."),
                 ]},
                 {"type": "beta"},
                 {"type": "guides", "h2": "Guides",
@@ -280,7 +289,7 @@ C["home2"] = {
     "facts": ["For Android phones", "Analysis runs on the phone, no internet needed", "No account, no ads",
               "Move a song up or down by up to 12 semitones {pro}", "Play slower or faster: {tempo_min} to {tempo_max} % {pro}",
               "Loop single bars for practice {pro}", "App in {app_languages} languages", "Long-press a chord to correct it"],
-    "price": "**Free to use:** chord detection (major/minor), the grid, playback, recording, numbers and Roman numerals, and the charts for guitar, piano and harmonica (2nd position, Richter tuning). **Full version as a one-time purchase, no subscription, no ads:** sevenths and all chord extensions, inversions such as D/F#, tempo and loop, transposing, more harmonica positions and tunings, export as text. The Play Store shows the price.",
+    "price": "**Free to use on Android:** chord detection (major/minor), the grid, playback, recording, numbers and Roman numerals, and the charts for guitar, piano and harmonica (2nd position, Richter tuning). **Full version as a one-time purchase, no subscription, no ads:** sevenths and all chord extensions, inversions such as D/F#, tempo and loop, transposing, more harmonica positions and tunings, export as text. The Play Store shows the price. The Windows version is a separate one-time purchase with no free version, see [Also available for Windows](windows).",
     "guides_h2": "Guides",
     "read": "Read",
     "final_h2": "Test HarmoniChords",

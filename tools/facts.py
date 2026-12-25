@@ -28,6 +28,9 @@ NOTESCAN_RELEASED = True
 NOTESCAN_PLAY = "https://play.google.com/store/apps/details?id=com.nicedevelopments.vomblatt"
 NOTESCAN_TEST = "https://play.google.com/apps/testing/com.nicedevelopments.vomblatt"
 
+# Windows-Fassung (Microsoft Store, live seit 24.12.2026): eigener Einmalkauf, alles freigeschaltet
+WINDOWS_STORE = "https://apps.microsoft.com/detail/9NR3HNQGFKQW"
+
 CHEATSHEET_SITE = "https://harmonica-cheatsheet.netlify.app"
 CHEATSHEET_PLAY = "https://play.google.com/store/apps/details?id=com.nicedevelopments.cheatsheet"
 # Sprachpfade der Cheatsheet-Website (dort vorhanden: en an der Wurzel, de/es/fr/id/it/pt/ru)

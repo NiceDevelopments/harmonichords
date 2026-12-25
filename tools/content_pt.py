@@ -51,6 +51,15 @@ UI = {
         "button": "Disponível no Google Play",
         "note": "Android · funciona offline · sem conta",
     },
+    # Windows-Fassung im Microsoft Store (seit 25.12.2026)
+    "windows": {
+        "h2": "Também para Windows",
+        "text": "O HarmoniChords também roda em PCs com Windows 10 ou 11. À esquerda, a grade de acordes acompanha a música; à direita ficam os diagramas para gaita, violão ou piano.",
+        "more": "Com **Som do PC** você grava uma música que está tocando no seu PC. A gravação para sozinha no fim da música e depois começa a análise. Você pode abrir arquivos de áudio ou arrastá-los para a janela. A janela pequena sobre os apps de vídeo só existe no Android.",
+        "price": "**€ 3,99** na Alemanha; a Microsoft Store mostra o preço do seu país. Compra única com todas as funções, sem assinatura, sem anúncios e sem versão de teste. A compra vale só para o Windows, não para o app Android.",
+        "button": "Ver na Microsoft Store",
+        "alt": "HarmoniChords no Windows: grade de acordes à esquerda, diagramas à direita",
+    },
     "more_apps": {
         "h2": "Outros apps da Nice Developments",
         "cheatsheet": {
@@ -80,7 +89,7 @@ PRIVACY = {
 }
 
 PRICE_FAQ = ("Quanto custa?",
-             "**Grátis:** detecção de acordes (maior/menor), grade, reprodução, gravação, números e graus romanos, e os diagramas para violão, piano e gaita (2ª posição, afinação Richter). **Versão completa como compra única, sem assinatura e sem anúncios:** sétimas e todas as extensões, inversões como D/F#, andamento e loop, transposição, mais posições e afinações de gaita, exportar como texto. O preço aparece na Play Store.")
+             "**Grátis no Android:** detecção de acordes (maior/menor), grade, reprodução, gravação, números e graus romanos, e os diagramas para violão, piano e gaita (2ª posição, afinação Richter). **Versão completa como compra única, sem assinatura e sem anúncios:** sétimas e todas as extensões, inversões como D/F#, andamento e loop, transposição, mais posições e afinações de gaita, exportar como texto. O preço aparece na Play Store. A versão para Windows é uma compra única à parte, sem versão gratuita: veja [Também para Windows](windows).")
 
 C = {
     "lang_name": "Português",
@@ -135,7 +144,7 @@ C = {
                     ("Preciso de internet?", "Não."),
                     ("Quanto tempo leva a análise?", "Cerca de um minuto para uma música comum."),
                     PRICE_FAQ,
-                    ("Existe versão para iPhone?", "Não, só para Android."),
+                    ("Existe versão para iPhone?", "Não, só para Android e [Windows](windows)."),
                 ]},
                 {"type": "beta"},
                 {"type": "guides", "h2": "Guias",
@@ -281,7 +290,7 @@ C["home2"] = {
     "facts": ["Para celulares Android", "A análise roda no celular, sem internet", "Sem conta, sem anúncios",
               "Suba ou desça uma música em até 12 semitons {pro}", "Toque mais devagar ou mais rápido: de {tempo_min} a {tempo_max} % {pro}",
               "Repita compassos isolados para praticar {pro}", "App em {app_languages} idiomas", "Toque e segure um acorde para corrigi-lo"],
-    "price": "**Grátis:** detecção de acordes (maior/menor), grade, reprodução, gravação, números e graus romanos, e os diagramas para violão, piano e gaita (2ª posição, afinação Richter). **Versão completa como compra única, sem assinatura e sem anúncios:** sétimas e todas as extensões, inversões como D/F#, andamento e loop, transposição, mais posições e afinações de gaita, exportar como texto. O preço aparece na Play Store.",
+    "price": "**Grátis no Android:** detecção de acordes (maior/menor), grade, reprodução, gravação, números e graus romanos, e os diagramas para violão, piano e gaita (2ª posição, afinação Richter). **Versão completa como compra única, sem assinatura e sem anúncios:** sétimas e todas as extensões, inversões como D/F#, andamento e loop, transposição, mais posições e afinações de gaita, exportar como texto. O preço aparece na Play Store. A versão para Windows é uma compra única à parte, sem versão gratuita: veja [Também para Windows](windows).",
     "guides_h2": "Guias",
     "read": "Ler",
     "final_h2": "Testar o HarmoniChords",

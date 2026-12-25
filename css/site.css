@@ -168,6 +168,13 @@ section.alt .card { background: var(--bg); }
 .beta .btn.ghost .n { background: #151616; color: var(--yellow); }
 @media (max-width: 560px) { .beta-actions { align-items: stretch; } .beta-actions .btn { justify-content: center; } }
 
+/* Auch für Windows: Fensterbild rechts größer als der Text, auf dem Telefon Text zuerst */
+.win .wrap { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 48px; align-items: center; }
+.win img { width: 100%; border-radius: 10px; border: 1px solid var(--rule); }
+.win-price { color: var(--soft); font-size: .95rem; }
+.win-price strong { color: var(--ink); font-size: 1.25em; }
+@media (max-width: 860px) { .win .wrap { grid-template-columns: minmax(0, 1fr); gap: 28px; } }
+
 /* Querverweis Cheatsheet */
 .sister { display: grid; grid-template-columns: auto 1fr auto; gap: 22px; align-items: center; }
 .sister img { width: 72px; height: 72px; border-radius: 16px; }

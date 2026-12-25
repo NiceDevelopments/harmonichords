@@ -51,6 +51,15 @@ UI = {
         "button": "Disponibile su Google Play",
         "note": "Android · offline · senza account",
     },
+    # Windows-Fassung im Microsoft Store (seit 25.12.2026)
+    "windows": {
+        "h2": "Anche per Windows",
+        "text": "HarmoniChords c’è anche per PC con Windows 10 o 11. A sinistra scorre la griglia degli accordi, a destra ci sono gli schemi per armonica, chitarra o pianoforte.",
+        "more": "Con **Audio del PC** registri una canzone in riproduzione sul PC. La registrazione si ferma da sola alla fine della canzone, poi parte l’analisi. Puoi aprire file audio o trascinarli nella finestra. La piccola finestra sopra le app video c’è solo su Android.",
+        "price": "**3,99 €** in Germania; il Microsoft Store mostra il prezzo per il tuo Paese. Acquisto unico con tutte le funzioni, senza abbonamento, senza pubblicità, senza versione di prova. L’acquisto vale solo per Windows, non per l’app Android.",
+        "button": "Vedi nel Microsoft Store",
+        "alt": "HarmoniChords su Windows: griglia degli accordi a sinistra, schemi a destra",
+    },
     "more_apps": {
         "h2": "Altre app di Nice Developments",
         "cheatsheet": {
@@ -80,7 +89,7 @@ PRIVACY = {
 }
 
 PRICE_FAQ = ("Quanto costa?",
-             "**Gratis:** riconoscimento degli accordi (maggiore/minore), griglia, riproduzione, registrazione, numeri e gradi romani, e schemi per chitarra, pianoforte e armonica (2ª posizione, accordatura Richter). **Versione completa con acquisto unico, senza abbonamento né pubblicità:** settime e tutte le estensioni, rivolti come D/F#, tempo e loop, trasposizione, altre posizioni e accordature dell’armonica, esportazione come testo. Il prezzo è indicato nel Play Store.")
+             "**Gratis su Android:** riconoscimento degli accordi (maggiore/minore), griglia, riproduzione, registrazione, numeri e gradi romani, e schemi per chitarra, pianoforte e armonica (2ª posizione, accordatura Richter). **Versione completa con acquisto unico, senza abbonamento né pubblicità:** settime e tutte le estensioni, rivolti come D/F#, tempo e loop, trasposizione, altre posizioni e accordature dell’armonica, esportazione come testo. Il prezzo è indicato nel Play Store. La versione per Windows è un acquisto unico separato, senza versione gratuita: vedi [Anche per Windows](windows).")
 
 C = {
     "lang_name": "Italiano",
@@ -135,7 +144,7 @@ C = {
                     ("Serve una connessione Internet?", "No."),
                     ("Quanto dura l’analisi?", "Circa un minuto per una canzone normale."),
                     PRICE_FAQ,
-                    ("Esiste una versione per iPhone?", "No, solo Android."),
+                    ("Esiste una versione per iPhone?", "No, solo Android e [Windows](windows)."),
                 ]},
                 {"type": "beta"},
                 {"type": "guides", "h2": "Guide",
@@ -281,7 +290,7 @@ C["home2"] = {
     "facts": ["Per telefoni Android", "L’analisi avviene sul telefono, senza Internet", "Nessun account, nessuna pubblicità",
               "Alza o abbassa una canzone fino a 12 semitoni {pro}", "Riproduci più lento o più veloce: dal {tempo_min} al {tempo_max} % {pro}",
               "Ripeti singole battute per esercitarti {pro}", "App in {app_languages} lingue", "Tieni premuto un accordo per correggerlo"],
-    "price": "**Gratis:** riconoscimento degli accordi (maggiore/minore), griglia, riproduzione, registrazione, numeri e gradi romani, e schemi per chitarra, pianoforte e armonica (2ª posizione, accordatura Richter). **Versione completa con acquisto unico, senza abbonamento né pubblicità:** settime e tutte le estensioni, rivolti come D/F#, tempo e loop, trasposizione, altre posizioni e accordature dell’armonica, esportazione come testo. Il prezzo è indicato nel Play Store.",
+    "price": "**Gratis su Android:** riconoscimento degli accordi (maggiore/minore), griglia, riproduzione, registrazione, numeri e gradi romani, e schemi per chitarra, pianoforte e armonica (2ª posizione, accordatura Richter). **Versione completa con acquisto unico, senza abbonamento né pubblicità:** settime e tutte le estensioni, rivolti come D/F#, tempo e loop, trasposizione, altre posizioni e accordature dell’armonica, esportazione come testo. Il prezzo è indicato nel Play Store. La versione per Windows è un acquisto unico separato, senza versione gratuita: vedi [Anche per Windows](windows).",
     "guides_h2": "Guide",
     "read": "Leggi",
     "final_h2": "Prova HarmoniChords",

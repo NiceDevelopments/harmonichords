@@ -50,6 +50,15 @@ UI = {
         "button": "Bei Google Play laden",
         "note": "Android · offline · ohne Konto",
     },
+    # Windows-Fassung im Microsoft Store (seit 25.12.2026)
+    "windows": {
+        "h2": "Auch für Windows",
+        "text": "HarmoniChords gibt es auch für den PC mit Windows 10 oder 11. Links läuft das Akkordraster mit, rechts stehen die Diagramme für Mundharmonika, Gitarre oder Klavier.",
+        "more": "Mit **Ton vom PC** nimmst du einen Song auf, der gerade auf dem PC läuft. Die Aufnahme stoppt am Ende des Songs von selbst, danach beginnt die Analyse. Audiodateien kannst du öffnen oder ins Fenster ziehen. Das kleine Fenster über Video-Apps gibt es nur unter Android.",
+        "price": "**3,99 €** in Deutschland; für andere Länder steht der Preis im Microsoft Store. Einmalkauf mit allen Funktionen, kein Abo, keine Werbung, keine Testversion. Der Kauf gilt nur für Windows, nicht für die Android-App.",
+        "button": "Im Microsoft Store ansehen",
+        "alt": "HarmoniChords unter Windows: Akkordraster links, Diagramme rechts",
+    },
     "more_apps": {
         "h2": "Weitere Apps von Nice Developments",
         "cheatsheet": {
@@ -79,7 +88,7 @@ PRIVACY = {
 }
 
 PRICE_FAQ = ("Was kostet die App?",
-             "**Kostenlos nutzbar:** Akkorde erkennen (Dur/Moll), Raster, Abspielen, Aufnehmen, Zahlen und römische Stufen sowie die Diagramme für Gitarre, Klavier und Mundharmonika (2. Position, Richter-Stimmung). **Vollversion als Einmalkauf, kein Abo, keine Werbung:** Septimen und alle Akkordzusätze, Umkehrungen wie D/F#, Tempo und Loop, Transponieren, weitere Positionen und Stimmungen der Mundharmonika, Export als Text. Den Preis zeigt der Play Store.")
+             "**Unter Android kostenlos nutzbar:** Akkorde erkennen (Dur/Moll), Raster, Abspielen, Aufnehmen, Zahlen und römische Stufen sowie die Diagramme für Gitarre, Klavier und Mundharmonika (2. Position, Richter-Stimmung). **Vollversion als Einmalkauf, kein Abo, keine Werbung:** Septimen und alle Akkordzusätze, Umkehrungen wie D/F#, Tempo und Loop, Transponieren, weitere Positionen und Stimmungen der Mundharmonika, Export als Text. Den Preis zeigt der Play Store. Die Windows-Fassung ist ein eigener Einmalkauf ohne Gratisumfang, siehe [Auch für Windows](windows).")
 
 C = {
     "lang_name": "Deutsch",
@@ -134,7 +143,7 @@ C = {
                     ("Brauche ich Internet?", "Nein."),
                     ("Wie lange dauert die Analyse?", "Bei einem normalen Song etwa eine Minute."),
                     PRICE_FAQ,
-                    ("Gibt es die App fürs iPhone?", "Nein, nur für Android."),
+                    ("Gibt es die App fürs iPhone?", "Nein, nur für Android und [Windows](windows)."),
                 ]},
                 {"type": "beta"},
                 {"type": "guides", "h2": "Anleitungen",
@@ -280,7 +289,7 @@ C["home2"] = {
     "facts": ["Für Android-Telefone", "Die Analyse läuft auf dem Telefon, ohne Internet", "Kein Konto, keine Werbung",
               "Songs um bis zu 12 Halbtöne höher oder tiefer stellen {pro}", "Langsamer oder schneller abspielen: {tempo_min} bis {tempo_max} % {pro}",
               "Einzelne Takte zum Üben wiederholen {pro}", "App in {app_languages} Sprachen", "Akkord gedrückt halten, um ihn zu korrigieren"],
-    "price": "**Kostenlos nutzbar:** Akkorde erkennen (Dur/Moll), Raster, Abspielen, Aufnehmen, Zahlen und römische Stufen sowie die Diagramme für Gitarre, Klavier und Mundharmonika (2. Position, Richter-Stimmung). **Vollversion als Einmalkauf, kein Abo, keine Werbung:** Septimen und alle Akkordzusätze, Umkehrungen wie D/F#, Tempo und Loop, Transponieren, weitere Positionen und Stimmungen der Mundharmonika, Export als Text. Den Preis zeigt der Play Store.",
+    "price": "**Unter Android kostenlos nutzbar:** Akkorde erkennen (Dur/Moll), Raster, Abspielen, Aufnehmen, Zahlen und römische Stufen sowie die Diagramme für Gitarre, Klavier und Mundharmonika (2. Position, Richter-Stimmung). **Vollversion als Einmalkauf, kein Abo, keine Werbung:** Septimen und alle Akkordzusätze, Umkehrungen wie D/F#, Tempo und Loop, Transponieren, weitere Positionen und Stimmungen der Mundharmonika, Export als Text. Den Preis zeigt der Play Store. Die Windows-Fassung ist ein eigener Einmalkauf ohne Gratisumfang, siehe [Auch für Windows](windows).",
     "guides_h2": "Anleitungen",
     "read": "Lesen",
     "final_h2": "HarmoniChords testen",

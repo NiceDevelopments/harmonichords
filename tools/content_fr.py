@@ -51,6 +51,15 @@ UI = {
         "button": "Disponible sur Google Play",
         "note": "Android · hors ligne · sans compte",
     },
+    # Windows-Fassung im Microsoft Store (seit 25.12.2026)
+    "windows": {
+        "h2": "Aussi pour Windows",
+        "text": "HarmoniChords existe aussi pour PC, sous Windows 10 ou 11. À gauche, la grille d’accords suit la chanson ; à droite, les schémas pour harmonica, guitare ou piano.",
+        "more": "Avec **Son du PC**, tu enregistres une chanson en cours de lecture sur ton PC. L’enregistrement s’arrête tout seul à la fin de la chanson, puis l’analyse démarre. Tu peux ouvrir des fichiers audio ou les faire glisser dans la fenêtre. La petite fenêtre par-dessus les apps vidéo n’existe que sur Android.",
+        "price": "**3,99 €** en Allemagne ; le Microsoft Store affiche le prix pour ton pays. Achat unique avec toutes les fonctions, sans abonnement, sans pub, sans version d’essai. L’achat vaut pour Windows seulement, pas pour l’app Android.",
+        "button": "Voir dans le Microsoft Store",
+        "alt": "HarmoniChords sous Windows : grille d’accords à gauche, schémas à droite",
+    },
     "more_apps": {
         "h2": "Autres apps de Nice Developments",
         "cheatsheet": {
@@ -80,7 +89,7 @@ PRIVACY = {
 }
 
 PRICE_FAQ = ("Combien ça coûte ?",
-             "**Gratuit :** détection des accords (majeur/mineur), grille, lecture, enregistrement, chiffres et degrés romains, et schémas pour guitare, piano et harmonica (2e position, accordage Richter). **Version complète en achat unique, sans abonnement ni pub :** septièmes et toutes les extensions, renversements comme D/F#, tempo et boucle, transposition, autres positions et accordages d’harmonica, export en texte. Le prix s’affiche dans le Play Store.")
+             "**Gratuit sur Android :** détection des accords (majeur/mineur), grille, lecture, enregistrement, chiffres et degrés romains, et schémas pour guitare, piano et harmonica (2e position, accordage Richter). **Version complète en achat unique, sans abonnement ni pub :** septièmes et toutes les extensions, renversements comme D/F#, tempo et boucle, transposition, autres positions et accordages d’harmonica, export en texte. Le prix s’affiche dans le Play Store. La version Windows est un achat unique séparé, sans version gratuite : voir [Aussi pour Windows](windows).")
 
 C = {
     "lang_name": "Français",
@@ -135,7 +144,7 @@ C = {
                     ("Faut-il une connexion Internet ?", "Non."),
                     ("Combien de temps dure l’analyse ?", "Environ une minute pour une chanson normale."),
                     PRICE_FAQ,
-                    ("Existe-t-il une version iPhone ?", "Non, seulement Android."),
+                    ("Existe-t-il une version iPhone ?", "Non, seulement Android et [Windows](windows)."),
                 ]},
                 {"type": "beta"},
                 {"type": "guides", "h2": "Guides",
@@ -281,7 +290,7 @@ C["home2"] = {
     "facts": ["Pour téléphones Android", "L’analyse se fait sur le téléphone, sans Internet", "Pas de compte, pas de publicité",
               "Monter ou descendre une chanson jusqu’à 12 demi-tons {pro}", "Lire plus lentement ou plus vite : de {tempo_min} à {tempo_max} % {pro}",
               "Mettre des mesures en boucle pour s’entraîner {pro}", "App en {app_languages} langues", "Appui long sur un accord pour le corriger"],
-    "price": "**Gratuit :** détection des accords (majeur/mineur), grille, lecture, enregistrement, chiffres et degrés romains, et schémas pour guitare, piano et harmonica (2e position, accordage Richter). **Version complète en achat unique, sans abonnement ni pub :** septièmes et toutes les extensions, renversements comme D/F#, tempo et boucle, transposition, autres positions et accordages d’harmonica, export en texte. Le prix s’affiche dans le Play Store.",
+    "price": "**Gratuit sur Android :** détection des accords (majeur/mineur), grille, lecture, enregistrement, chiffres et degrés romains, et schémas pour guitare, piano et harmonica (2e position, accordage Richter). **Version complète en achat unique, sans abonnement ni pub :** septièmes et toutes les extensions, renversements comme D/F#, tempo et boucle, transposition, autres positions et accordages d’harmonica, export en texte. Le prix s’affiche dans le Play Store. La version Windows est un achat unique séparé, sans version gratuite : voir [Aussi pour Windows](windows).",
     "guides_h2": "Guides",
     "read": "Lire",
     "final_h2": "Tester HarmoniChords",
