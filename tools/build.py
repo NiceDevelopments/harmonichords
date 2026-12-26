@@ -300,13 +300,21 @@ def demo(code):
 </div>"""
 
 
-def beta(code):
+# Kleine Zeile unter dem Play-Knopf, nur auf Anleitungen mit "windows_line": True (26.12.2026, Tonart-Tabelle de/en)
+WIN_LINE = {"de": "Auch für Windows im Microsoft Store", "en": "Also for Windows on the Microsoft Store"}
+
+
+def win_line(code):
+    return f'<p class="cta-note"><a href="{F.WINDOWS_STORE}?hl={WIN_HL[code]}" rel="noopener">{e(WIN_LINE[code])}</a></p>'
+
+
+def beta(code, win=False):
     u = C[code]["ui"]
     if F.RELEASED:
         b = u["released"]
         return f"""<section class="block" id="get"><div class="wrap"><div class="beta">
 <div><h2>{e(b['h2'])}</h2><p>{inline(code, b['text'])}</p></div>
-<div><a class="btn" href="{cta_url(code)}">{e(b['button'])}</a><p class="cta-note">{e(b['note'])}</p></div>
+<div><a class="btn" href="{cta_url(code)}">{e(b['button'])}</a><p class="cta-note">{e(b['note'])}</p>{win_line(code) if win else ""}</div>
 </div></div></section>"""
     b = u["beta"]
     steps = "".join(f"<li>{inline(code, s)}</li>" for s in b["steps"])
@@ -643,7 +651,7 @@ def landing(code, page):
 
 # ---------------------------------------------------------------- Anleitungen
 
-def block(code, b):
+def block(code, b, win=False):
     k = b[0]
     if k == "h2":
         return f"<h2>{inline(code, b[1])}</h2>"
@@ -670,7 +678,7 @@ def block(code, b):
     if k == "get":  # kurzer Store-Hinweis direkt hinter der Antwort (SEO-Analyse 25.12.2026), Knopf fuehrt zum Play-Eintrag
         return (f'<aside class="app-box"><img src="{href("/img/icon-192.png")}" width="64" height="64" alt="">'
                 f'<div><p>{inline(code, b[1])}</p>'
-                f'<a class="btn btn-small" href="{e(cta_url(code))}">{e(C[code]["ui"]["released"]["button"])}</a></div></aside>')
+                f'<a class="btn btn-small" href="{e(cta_url(code))}">{e(C[code]["ui"]["released"]["button"])}</a>{win_line(code) if win else ""}</div></aside>')
     if k == "tool" and b[1] == "capo":
         t = C[code]["ui"]["capo_tool"]
         shapes = "".join(f'<option value="{v}">{n}</option>' for n, v in
@@ -722,7 +730,8 @@ def guide_page(code, gid):
     og = f"/img/og/{gid}.jpg" if (ROOT / "img" / "og" / f"{gid}.jpg").exists() else "/img/og.png"
     out = head(code, path, g["title"], g["desc"], alts, "".join(ld(d) for d in data), og_type="article", og_image=og)
     out += topbar(code, "guides", alts)
-    body = "".join(block(code, b) for b in g["body"])
+    win = G[gid].get("windows_line", False)
+    body = "".join(block(code, b, win) for b in g["body"])
     related = [r for r in G[gid].get("related", []) if r in G and code in G[r]]
     rel = ""
     if related:
@@ -738,7 +747,7 @@ def guide_page(code, gid):
 {rel}
 </div></article>
 """
-    out += beta(code)
+    out += beta(code, win)
     return out + footer(code)
 
 

@@ -6,6 +6,7 @@
 G = {
     "order": 1,
     "related": ["harmonica_and_guitar", "capo_chart"],
+    "windows_line": True,
     "en": {
         "slug": "harmonica-guitar-key-chart",
         "nav": "Harmonica key chart",
